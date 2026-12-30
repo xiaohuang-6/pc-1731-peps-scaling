@@ -406,7 +406,7 @@ int main() {
         return 1;
     }
 
-    // T2: Exact D=2 Ising spin-glass PEPS contraction on 3x3 and 4x3 grids
+    // T2: Exact D=2 zero-field planar Ising PEPS benchmark (poly-time Kasteleyn-Fisher) on 3x3 and 4x3 grids
     std::vector<std::tuple<int, int, int, int, int>> e33;
     for (int x = 0; x < 3; ++x)
         for (int y = 0; y < 3; ++y) {
@@ -436,12 +436,15 @@ int main() {
     double mc_min100 = sum_min100 / NTRIAL;
 
     int temple_violations = 0;
+    int temple_quad_violations = 0;
+    int temple_upper_branch_counterex = 0;
     int weinstein_violations = 0;
     std::uniform_real_distribution<double> ud(0.0, 1.0);
     for (int t = 0; t < 10000; ++t) {
         // Random diagonal spectrum (eigenbasis) with 5 levels: E0=0, E1 in [0.1, 2], E2..E4 in [E1, 10]
         double E0 = 0.0;
         double E1 = 0.1 + 1.9 * ud(rng);
+        double gap = E1 - E0;
         double ev[5] = {E0, E1, E1 + ud(rng) * 8.0, E1 + ud(rng) * 8.0, E1 + ud(rng) * 8.0};
         double p[5];
         double ps = 0.0;
@@ -457,15 +460,33 @@ int main() {
             E += p[k] * ev[k];
             H2 += p[k] * ev[k] * ev[k];
         }
-        double sig = std::sqrt(std::max(0.0, H2 - E * E));
+        double sig2 = std::max(0.0, H2 - E * E);
+        double sig = std::sqrt(sig2);
         for (int k = 0; k < 5; ++k) min_dist = std::min(min_dist, std::abs(E - ev[k]));
         if (min_dist > sig + 1e-12) ++weinstein_violations;
         if (E < E1 - 1e-9) {
-            double lb = E - (sig * sig) / (E1 - E);
+            double lb = E - sig2 / (E1 - E);
             if (lb > E0 + 1e-12) ++temple_violations;
+            if (4.0 * sig2 <= gap * gap) {
+                double d_minus = 0.5 * (gap - std::sqrt(std::max(0.0, gap * gap - 4.0 * sig2)));
+                if (E <= E0 + 0.5 * gap + 1e-12) {
+                    if (E - E0 > d_minus + 1e-12) ++temple_quad_violations;
+                } else if (E - E0 > d_minus + 1e-9) {
+                    ++temple_upper_branch_counterex;
+                }
+            }
         }
     }
-    if (temple_violations != 0 || weinstein_violations != 0) {
+    // Verify reviewer #14787 exact counterexample: sqrt(0.1)|0> + sqrt(0.9)|1>, E0=0, E1=1
+    {
+        double E = 0.9, sig2 = 0.09, gap = 1.0;
+        double d_minus = 0.5 * (gap - std::sqrt(gap * gap - 4.0 * sig2));
+        if (!(E > d_minus + 0.7 && E <= sig2 / (1.0 - E) + 1e-12)) {
+            std::cerr << "T3 upper-branch counterexample check failed!\n";
+            return 1;
+        }
+    }
+    if (temple_violations != 0 || temple_quad_violations != 0 || weinstein_violations != 0) {
         std::cerr << "T3 violation!\n";
         return 1;
     }
@@ -518,6 +539,8 @@ int main() {
     out << "  \"t2_ising_4x3_Z\": " << static_cast<double>(Z43) << ",\n";
     out << "  \"t3_mc_restart_R100_Emin\": " << mc_min100 << ",\n";
     out << "  \"t3_temple_violations\": " << temple_violations << ",\n";
+    out << "  \"t3_temple_quad_violations\": " << temple_quad_violations << ",\n";
+    out << "  \"t3_temple_upper_branch_counterex_seen\": " << temple_upper_branch_counterex << ",\n";
     out << "  \"t3_weinstein_violations\": " << weinstein_violations << ",\n";
     out << "  \"t4_heisenberg_2x2x2\": {\"dim\": " << d222 << ", \"bonds\": " << b222 << ", \"E0\": " << e222 << ", \"E0_per_site\": " << e222 / 8.0 << ", \"residual\": " << r222 << "},\n";
     out << "  \"t4_heisenberg_2x2x4\": {\"dim\": " << d224 << ", \"bonds\": " << b224 << ", \"E0\": " << e224 << ", \"E0_per_site\": " << e224 / 16.0 << ", \"residual\": " << r224 << "},\n";

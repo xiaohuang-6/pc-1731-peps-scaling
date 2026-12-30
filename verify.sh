@@ -17,6 +17,9 @@ export PYTHONDONTWRITEBYTECODE=1
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
+export BLIS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export FLINT_NUM_THREADS=1
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
@@ -51,7 +54,7 @@ if [ "$BUILD_MANIFEST" -eq 1 ]; then
     python3 -B scripts/build_manifest.py
 fi
 
-# 36 adversarial tamper + manifest SHA-256 tests
+# 39 adversarial tamper + manifest SHA-256 tests
 python3 -B scripts/test_tamper.py
 
 # Markdown math & leak hygiene check

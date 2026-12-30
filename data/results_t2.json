@@ -18,10 +18,12 @@
       "6": 4,
       "7": 3
     },
-    "exact_contraction_exponent": {
-      "2d_square_sqrtL_x_sqrtL": "D^{Omega(L^{1/2})} (LW edge-sep >= (sqrt(2)-1) L^{1/2})",
-      "3d_cube_L13_x_L13_x_L13": "D^{Omega(L^{2/3})} (LW edge-sep >= (3*2^{-2/3}-3/2) L^{2/3})",
-      "fixed_width_ladder_Lx_const": "D^{Theta(L_x)} = poly(D) independent of L"
+    "oblivious_contraction_tree_bound": {
+      "2d_square_sqrtL_x_sqrtL": "cut >= (sqrt(2)-1) L^{1/2} => oblivious dense tensor D^{Omega(L^{1/2})}",
+      "3d_cube_L13_x_L13_x_L13": "cut >= (3*2^{-2/3}-3/2) L^{2/3} => oblivious dense tensor D^{Omega(L^{2/3})}",
+      "fixed_width_ladder_Lx_const": "cut = Theta(L_x) => intermediate tensor D^{Theta(L_x)} = poly(D) independent of L",
+      "non_universality_note": "This edge-separator bound does NOT lower-bound arbitrary exact contraction algorithms. The Section 2c zero-field planar Ising D=2 PEPS norm is an explicit 2D counterexample whose exact value is computable in poly(L) time by Kasteleyn-Fisher Pfaffian methods.",
+      "restricted_model": "Rooted binary contraction tree whose leaves are vertices of G=[ell]^d and whose internal nodes contract two subnetworks into a dense tensor over all cut edges, treating every virtual bond of size D as algebraically generic (no cancellation, Pfaffian/matchgate rewrite, or low-rank factorization). Walking from the root to the larger child until |V(u)| <= 2L/3 yields a node u with |V(u)|/L in (1/3, 2/3]; applying Loomis-Whitney to S* = argmin(|V(u)|, L-|V(u)|) gives f* = |S*|/L in (1/3, 1/2] with |partial_E V(u)| = |partial_E S*| >= g_d(f*) ell^{d-1}. Since g_d(f) = d f^{(d-1)/d} - df is strictly concave (g_d'' < 0) and g_d(1/3) > g_d(1/2) for d=2,3, the minimum on [1/3, 1/2] is attained at f* = 1/2, forcing an intermediate tensor of D^{|partial_E V(u)|} entries."
     },
     "structured_checks": [
       {
@@ -265,10 +267,12 @@
     "lee_s62_exact_poly": "9*D**6*L**2",
     "lukin_sotnikov_exact_poly": "512*D**12 + 272*D**10"
   },
-  "part_2c_d2_peps_ising_gadget": {
-    "complexity_reference": "Schuch, Wolf, Verstraete, Cirac (2007), arXiv:quant-ph/0611050 (PEPS norm/contraction #P-complete, creation PP-complete)",
+  "part_2c_d2_peps_ising_benchmark": {
+    "complexity_clarification": "These 3x3 and 4x3 zero-field planar Ising examples do NOT demonstrate small-D contraction hardness; they serve as exact algebraic verification benchmarks and as a 2D counterexample to interpreting the Section 2a graph edge-separator bound as a lower bound over all exact algorithms. Worst-case #P-completeness of general PEPS contraction (arXiv:quant-ph/0611050v2) requires non-Pfaffian instances (e.g., longitudinal fields or non-planar/postselected gadgets).",
     "encoding": "Exact real D=2, d=2 PEPS with <Psi|Psi> = Z_Ising(G, {J_e}, beta) for arbitrary J_e in {+1, -1}",
-    "test_3x3_spin_glass": {
+    "exact_algorithm_class": "Polynomial time via Kasteleyn-Fisher Pfaffian methods (zero-field planar Ising with arbitrary signs J_e in {+1, -1}).",
+    "is_hardness_instance": false,
+    "test_3x3_zero_field_planar_ising": {
       "Z_exact_fraction": "1263187723553/262144",
       "Z_float": 4818678.7550086975,
       "Z_peps_minus_brute": 0,
@@ -280,7 +284,7 @@
       "spin_00_exact_fraction": "0/1",
       "spin_00_expectation": 0.0
     },
-    "test_4x3_spin_glass": {
+    "test_4x3_zero_field_planar_ising": {
       "Z_exact_fraction": "14642262154465650600084997/21322716022447276032",
       "Z_float": 686697.7986787028,
       "Z_peps_minus_brute": 0,
@@ -290,5 +294,5 @@
       "spin_00_expectation": 0.0
     }
   },
-  "theorem": "PC-1731 Theorem 2: Loomis-Whitney 3D separator bounds, PEPS FLOP/delta exponent matrix, and D=2 Ising #P-hardness gadget"
+  "theorem": "PC-1731 Theorem 2: Loomis-Whitney graph edge separators (oblivious contraction-tree bound), PEPS FLOP/delta matrix, and zero-field planar Ising D=2 PEPS benchmark"
 }

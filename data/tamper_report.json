@@ -1,5 +1,5 @@
 {
-  "passed": 36,
+  "passed": 39,
   "tests": [
     {
       "description": "Refuses python3 -O on prove_theorem_1.py (exit 2)",
@@ -87,7 +87,7 @@
       "rejected": true
     },
     {
-      "description": "Tampered Ising spin-glass zero-field magnetization != 0 rejected",
+      "description": "Tampered zero-field planar Ising zero-field magnetization != 0 rejected",
       "id": "T18",
       "rejected": true
     },
@@ -137,7 +137,7 @@
       "rejected": true
     },
     {
-      "description": "C++17 T3 zero Temple/Weinstein violations & T1 GL64 rel err < 1e-13",
+      "description": "C++17 T3 zero Temple/quad/Weinstein violations & T1 GL64 rel err < 1e-13",
       "id": "T28",
       "rejected": true
     },
@@ -180,7 +180,22 @@
       "description": "All real manifest.json SHA-256 entries match disk verbatim",
       "id": "T36",
       "rejected": true
+    },
+    {
+      "description": "Temple-Kato upper-branch counterexample sqrt(0.1)|0>+sqrt(0.9)|1> rejected without E<=E0+Delta/2",
+      "id": "T37",
+      "rejected": true
+    },
+    {
+      "description": "Theorem 2c explicitly marks zero-field planar Ising as poly(L) Kasteleyn-Fisher (not hardness)",
+      "id": "T38",
+      "rejected": true
+    },
+    {
+      "description": "Theorem 2a explicitly restricts edge-separator bound to oblivious contraction trees",
+      "id": "T39",
+      "rejected": true
     }
   ],
-  "total": 36
+  "total": 39
 }

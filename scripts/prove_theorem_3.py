@@ -24,17 +24,51 @@ mp.mp.dps = 80
 def prove_temple_kato_and_weinstein():
     E0, E1, E, v, L, Dlt = sp.symbols("E0 E1 E v L Delta", positive=True)
     # Solve Temple-Kato per-site error inequality:
-    # delta <= v / (Delta - L * delta)  with E < E1 <=> L * delta < Delta
+    # From (H - E0)(H - E1) >= 0: L*delta^2 - Delta*delta + v >= 0.
+    # For E < E1 (0 <= L*delta < Delta), the un-quadraticized form
+    #   delta <= v / (E1 - E) = v / (Delta - L*delta)
+    # holds unconditionally.
+    # When 4*L*v <= Delta^2, the quadratic factors as L*(delta - d_-)*(delta - d_+) >= 0,
+    # holding on delta <= d_- OR delta >= d_+ (where d_+ >= Delta/(2L)).
+    # Therefore selecting the smaller root d_- (and hence delta <= 2v/Delta) REQUIRES
+    # an additional hypothesis excluding the upper branch, e.g. E <= E0 + Delta/2
+    # (equivalently L*delta <= Delta/2, which strictly satisfies d < d_+ for 4Lv < Delta^2
+    # and equals d_- = d_+ = Delta/(2L) at 4Lv = Delta^2).
     d = sp.symbols("d", nonnegative=True)
     quad = L * d**2 - Dlt * d + v
-    roots = sp.solve(quad, d)
-    # Smaller root gives exact sharp upper bound when 4*L*v <= Delta^2!
     r_small = sp.simplify((Dlt - sp.sqrt(Dlt**2 - 4 * L * v)) / (2 * L))
+    r_large = sp.simplify((Dlt + sp.sqrt(Dlt**2 - 4 * L * v)) / (2 * L))
     r_rat = sp.simplify(2 * v / (Dlt + sp.sqrt(Dlt**2 - 4 * L * v)))
     assert sp.simplify(r_small - r_rat) == 0
-    assert r_small in roots or sp.simplify(quad.subs(d, r_small)) == 0
-    # Verify upper bound r_small <= 2v/Delta for all 0 <= 4Lv <= Delta^2:
-    # Because sqrt(Delta^2 - 4Lv) >= 0, denominator Delta + sqrt(...) >= Delta!
+    assert sp.simplify(quad - L * (d - r_small) * (d - r_large)) == 0
+    assert sp.simplify(r_small + r_large - Dlt / L) == 0
+    # Verify upper-branch counterexample (reviewer #14787 comment #8215626152):
+    # |psi> = sqrt(0.1)|0> + sqrt(0.9)|1>, E0 = 0, E1 = 1, L = 1, Delta = 1.
+    from fractions import Fraction
+    p0_ce, p1_ce = Fraction(1, 10), Fraction(9, 10)
+    E_ce = p1_ce  # 9/10
+    v_ce = p0_ce * p1_ce  # 9/100
+    assert E_ce < 1 and 4 * 1 * v_ce <= 1
+    d_minus_ce = (Fraction(1) - Fraction(4, 5)) / 2  # sqrt(1 - 36/100) = 8/10 = 4/5 => 1/10
+    d_plus_ce = (Fraction(1) + Fraction(4, 5)) / 2   # 9/10
+    assert d_minus_ce == Fraction(1, 10) and d_plus_ce == Fraction(9, 10)
+    assert E_ce > d_minus_ce, "Counterexample must violate naive smaller-root bound without E <= E0 + Delta/2"
+    assert E_ce == d_plus_ce and E_ce <= v_ce / (1 - E_ce) and E_ce > Fraction(1, 2)
+    upper_branch_ce = {
+        "state": "sqrt(0.1)|0> + sqrt(0.9)|1>",
+        "E0": 0.0,
+        "E1": 1.0,
+        "L": 1,
+        "Delta": 1.0,
+        "E": float(E_ce),
+        "v_sigma2": float(v_ce),
+        "four_L_v": float(4 * v_ce),
+        "delta_minus": float(d_minus_ce),
+        "delta_plus": float(d_plus_ce),
+        "unconditional_v_over_E1_minus_E": float(v_ce / (1 - E_ce)),
+        "satisfies_E_le_E0_plus_Delta_over_2": False,
+        "violates_smaller_root_bound": True,
+    }
     # Verify equality witness in a 2-level system: |psi> = cos(th)|0> + sin(th)|1>
     th = sp.symbols("theta", real=True)
     E_2 = E0 * sp.cos(th) ** 2 + (E0 + Dlt) * sp.sin(th) ** 2
@@ -89,8 +123,13 @@ def prove_temple_kato_and_weinstein():
     min_gap_64 = math.sqrt(4.0 * L_64 * v_64)
 
     return {
-        "temple_exact_root": str(r_small),
+        "temple_exact_root_minus": str(r_small),
+        "temple_exact_root_plus": str(r_large),
         "temple_rationalized": str(r_rat),
+        "temple_quadratic_factorization_residual": "0",
+        "temple_smaller_root_sufficient_conditions": "4*L*v <= Delta^2 AND E <= E0 + Delta/2 (equivalently L*delta <= Delta/2)",
+        "temple_unconditional_form": "delta <= v / (E1 - E) whenever E < E1 (no upper-branch restriction)",
+        "temple_upper_branch_counterexample": upper_branch_ce,
         "temple_2level_equality_residual": "0",
         "weinstein_2level_equality_residual": "0",
         "gapless_breakdown_formula": "v_max = Delta^2 / (4 L) ~ L^{-(1 + 2z/d)}",
@@ -100,7 +139,8 @@ def prove_temple_kato_and_weinstein():
             "v_sigma2_over_N": v_chen,
             "sigma_total": sigma_tot_chen,
             "min_gap_Delta_required_for_temple": min_gap_for_temple_chen,
-            "temple_delta_if_Delta_eq_4": temple_if_gap_4,
+            "requires_E_le_E0_plus_Delta_over_2": True,
+            "temple_delta_if_Delta_eq_4_and_halfgap": temple_if_gap_4,
             "extrap_gap_to_m0p7622": -0.760115 - (-0.7622),
         },
         "chen_2610_30321_16x4_NNfPEPS": {

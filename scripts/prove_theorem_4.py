@@ -295,6 +295,10 @@ def analyze_2x2x2_cube():
         E_t = float(psi_t @ H_full @ psi_t)
         sig2_t = float(psi_t @ (H_full @ H_full) @ psi_t) - E_t**2
         disc_wt = float(np.sum(probs[chi:]))
+        gap_cube = E1_s0 - E0
+        disc_ok = (4.0 * sig2_t <= gap_cube**2)
+        halfgap_ok = (E_t <= E0 + 0.5 * gap_cube)
+        quad_ub = (2.0 * sig2_t / (8.0 * (gap_cube + math.sqrt(max(0.0, gap_cube**2 - 4.0 * sig2_t))))) if (disc_ok and halfgap_ok) else None
         svd_curve.append({
             "chi_cut": chi,
             "discarded_weight": disc_wt,
@@ -302,7 +306,10 @@ def analyze_2x2x2_cube():
             "delta_per_site": (E_t - E0) / 8.0,
             "sigma2_per_site": sig2_t / 8.0,
             "temple_valid": (E_t < E1_s0),
+            "temple_halfgap_valid": bool(halfgap_ok),
+            "temple_disc_nonneg": bool(disc_ok),
             "temple_delta_ub": (sig2_t / (E1_s0 - E_t)) / 8.0 if E_t < E1_s0 else None,
+            "temple_quad_ub": quad_ub,
         })
 
     # Better variational upper bound: product of two 2x2 square ground states (faces x=0 and x=1)!
@@ -525,13 +532,20 @@ def analyze_2x4_hubbard():
                     Ht = Hs @ psi_t
                     Et = float(psi_t @ Ht)
                     sig2 = float(Ht @ Ht) - Et**2
+                    gap_hub = E1 - E0
+                    disc_ok_h = (4.0 * sig2 <= gap_hub**2)
+                    halfgap_ok_h = (Et <= E0 + 0.5 * gap_hub)
+                    quad_ub_h = (2.0 * sig2 / (8.0 * (gap_hub + math.sqrt(max(0.0, gap_hub**2 - 4.0 * sig2))))) if (disc_ok_h and halfgap_ok_h) else None
                     curve.append({
                         "chi_cut": chi,
                         "discarded_weight": float(np.sum(probs[chi:])),
                         "delta_per_site": (Et - E0) / 8.0,
                         "sigma2_per_site": sig2 / 8.0,
                         "temple_valid": (Et < E1),
+                        "temple_halfgap_valid": bool(halfgap_ok_h),
+                        "temple_disc_nonneg": bool(disc_ok_h),
                         "temple_delta_ub": (sig2 / (E1 - Et)) / 8.0 if Et < E1 else None,
+                        "temple_quad_ub": quad_ub_h,
                     })
                 svd_hubbard_u8[f"tp_{tp}"] = curve
 

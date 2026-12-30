@@ -4,8 +4,9 @@
       "L": 256,
       "extrap_gap_to_m0p7622": 0.0020850000000000035,
       "min_gap_Delta_required_for_temple": 3.630272717028295,
+      "requires_E_le_E0_plus_Delta_over_2": true,
       "sigma_total": 1.8151363585141476,
-      "temple_delta_if_Delta_eq_4": 0.004531994131997322,
+      "temple_delta_if_Delta_eq_4_and_halfgap": 0.004531994131997322,
       "v_sigma2_over_N": 0.01287
     },
     "chen_2610_30321_16x4_NNfPEPS": {
@@ -91,8 +92,27 @@
       }
     ],
     "temple_2level_equality_residual": "0",
-    "temple_exact_root": "(Delta - sqrt(Delta**2 - 4*L*v))/(2*L)",
+    "temple_exact_root_minus": "(Delta - sqrt(Delta**2 - 4*L*v))/(2*L)",
+    "temple_exact_root_plus": "(Delta + sqrt(Delta**2 - 4*L*v))/(2*L)",
+    "temple_quadratic_factorization_residual": "0",
     "temple_rationalized": "2*v/(Delta + sqrt(Delta**2 - 4*L*v))",
+    "temple_smaller_root_sufficient_conditions": "4*L*v <= Delta^2 AND E <= E0 + Delta/2 (equivalently L*delta <= Delta/2)",
+    "temple_unconditional_form": "delta <= v / (E1 - E) whenever E < E1 (no upper-branch restriction)",
+    "temple_upper_branch_counterexample": {
+      "Delta": 1.0,
+      "E": 0.9,
+      "E0": 0.0,
+      "E1": 1.0,
+      "L": 1,
+      "delta_minus": 0.1,
+      "delta_plus": 0.9,
+      "four_L_v": 0.36,
+      "satisfies_E_le_E0_plus_Delta_over_2": false,
+      "state": "sqrt(0.1)|0> + sqrt(0.9)|1>",
+      "unconditional_v_over_E1_minus_E": 0.9,
+      "v_sigma2": 0.09,
+      "violates_smaller_root_bound": true
+    },
     "weinstein_2level_equality_residual": "0"
   },
   "part_3b_zero_variance_counterexamples": {

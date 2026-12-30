@@ -84,9 +84,9 @@ def main():
                           lambda: p2a["exact_2x2x2_min_cut_by_size"]["4"] == 4 and not (p2a["exact_2x2x2_min_cut_by_size"]["4"] < 4)))
     tests.append(run_test("T17", "Tampered Lukin-Sotnikov D^12 leading coeff (512) rejected",
                           lambda: t2["part_2b_literature_cost_matrix"]["lukin_sotnikov_exact_poly"] == "512*D**12 + 272*D**10"))
-    tests.append(run_test("T18", "Tampered Ising spin-glass zero-field magnetization != 0 rejected",
-                          lambda: t2["part_2c_d2_peps_ising_gadget"]["test_3x3_spin_glass"]["spin_00_expectation"] == 0.0
-                          and t2["part_2c_d2_peps_ising_gadget"]["test_4x3_spin_glass"]["Z_peps_minus_brute"] == 0))
+    tests.append(run_test("T18", "Tampered zero-field planar Ising zero-field magnetization != 0 rejected",
+                          lambda: t2["part_2c_d2_peps_ising_benchmark"]["test_3x3_zero_field_planar_ising"]["spin_00_expectation"] == 0.0
+                          and t2["part_2c_d2_peps_ising_benchmark"]["test_4x3_zero_field_planar_ising"]["Z_peps_minus_brute"] == 0))
 
     # 19-23: Theorem 3 Temple-Kato, ZVE counterexamples, OpenAI 2026 & restart bias
     zve = t3["part_3b_zero_variance_counterexamples"]
@@ -114,8 +114,9 @@ def main():
     hub_py = next(r for r in t4["part_4c_2x4_hubbard"]["configs"] if r["up"] == 4 and r["down"] == 3 and r["tprime"] == -0.2 and r["U"] == 8.0)
     tests.append(run_test("T27", "C++17 vs Python 2x4 Hubbard (4,3,t'=-0.2) E0 mismatch > 1e-10 rejected",
                           lambda: abs(cpp["t4_hubbard_2x4_4up3dn_tp_m02"]["E0"] - hub_py["E0"]) < 1e-10))
-    tests.append(run_test("T28", "C++17 T3 zero Temple/Weinstein violations & T1 GL64 rel err < 1e-13",
-                          lambda: cpp["t3_temple_violations"] == 0 and cpp["t3_weinstein_violations"] == 0 and cpp["t1_gl64_d2_rel_err"] < 1e-13))
+    tests.append(run_test("T28", "C++17 T3 zero Temple/quad/Weinstein violations & T1 GL64 rel err < 1e-13",
+                          lambda: cpp["t3_temple_violations"] == 0 and cpp["t3_temple_quad_violations"] == 0
+                          and cpp["t3_weinstein_violations"] == 0 and cpp["t1_gl64_d2_rel_err"] < 1e-13))
 
     # 29-31: Theorem 5 C++17 Sherman-Morrison GLS match & statistical consistency
     py_log1_chi2 = t5["dataset_A_lee22_4x16_vmc"]["models"]["log_fixed_alpha1"]["chi2"]
@@ -175,7 +176,21 @@ def main():
     tests.append(run_test("T35", "Single-byte tamper on cpp/crosscheck.cpp detected by SHA-256", test_manifest_tamper_cpp))
     tests.append(run_test("T36", "All real manifest.json SHA-256 entries match disk verbatim", test_manifest_all_real_files_match))
 
-    assert len(tests) == 36
+    # 37-39: Revision-1 regression tests (Schuture #issuecomment-8215626152)
+    ub_ce = t3["part_3a_temple_kato_weinstein"]["temple_upper_branch_counterexample"]
+    tests.append(run_test("T37", "Temple-Kato upper-branch counterexample sqrt(0.1)|0>+sqrt(0.9)|1> rejected without E<=E0+Delta/2",
+                          lambda: ub_ce["violates_smaller_root_bound"] and not ub_ce["satisfies_E_le_E0_plus_Delta_over_2"]
+                          and abs(ub_ce["E"] - 0.9) < 1e-12 and abs(ub_ce["delta_minus"] - 0.1) < 1e-12
+                          and abs(ub_ce["unconditional_v_over_E1_minus_E"] - 0.9) < 1e-12))
+    tests.append(run_test("T38", "Theorem 2c explicitly marks zero-field planar Ising as poly(L) Kasteleyn-Fisher (not hardness)",
+                          lambda: (not t2["part_2c_d2_peps_ising_benchmark"]["is_hardness_instance"])
+                          and "Kasteleyn-Fisher" in t2["part_2c_d2_peps_ising_benchmark"]["exact_algorithm_class"]))
+    tests.append(run_test("T39", "Theorem 2a explicitly restricts edge-separator bound to oblivious contraction trees",
+                          lambda: "oblivious_contraction_tree_bound" in p2a
+                          and "exact_contraction_exponent" not in p2a
+                          and "Kasteleyn-Fisher" in p2a["oblivious_contraction_tree_bound"]["non_universality_note"]))
+
+    assert len(tests) == 39
     out = {"passed": len(tests), "total": len(tests), "tests": tests}
     out_path = os.path.join(BASE, "data", "tamper_report.json")
     with open(out_path, "w") as f:

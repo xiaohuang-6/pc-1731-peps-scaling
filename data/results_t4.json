@@ -195,6 +195,9 @@
         "discarded_weight": 0.31993081483148555,
         "sigma2_per_site": 0.1875,
         "temple_delta_ub": 38382951369634.91,
+        "temple_disc_nonneg": false,
+        "temple_halfgap_valid": false,
+        "temple_quad_ub": null,
         "temple_valid": true
       },
       {
@@ -204,6 +207,9 @@
         "discarded_weight": 0.23441875805655232,
         "sigma2_per_site": 0.1539708813792231,
         "temple_delta_ub": 0.6857735379320294,
+        "temple_disc_nonneg": false,
+        "temple_halfgap_valid": false,
+        "temple_quad_ub": null,
         "temple_valid": true
       },
       {
@@ -213,6 +219,9 @@
         "discarded_weight": 0.14890670128161945,
         "sigma2_per_site": 0.13695975922613757,
         "temple_delta_ub": 0.33907127733866427,
+        "temple_disc_nonneg": false,
+        "temple_halfgap_valid": false,
+        "temple_quad_ub": null,
         "temple_valid": true
       },
       {
@@ -222,6 +231,9 @@
         "discarded_weight": 0.06339464450668672,
         "sigma2_per_site": 0.081388829276825,
         "temple_delta_ub": 0.13147448944064224,
+        "temple_disc_nonneg": false,
+        "temple_halfgap_valid": true,
+        "temple_quad_ub": null,
         "temple_valid": true
       },
       {
@@ -231,6 +243,9 @@
         "discarded_weight": 0.04666897661846853,
         "sigma2_per_site": 0.078333782789203,
         "temple_delta_ub": 0.11984261729171597,
+        "temple_disc_nonneg": false,
+        "temple_halfgap_valid": true,
+        "temple_quad_ub": null,
         "temple_valid": true
       },
       {
@@ -240,6 +255,9 @@
         "discarded_weight": 0.029943308730250334,
         "sigma2_per_site": 0.06748508437695389,
         "temple_delta_ub": 0.09674989586308606,
+        "temple_disc_nonneg": false,
+        "temple_halfgap_valid": true,
+        "temple_quad_ub": null,
         "temple_valid": true
       },
       {
@@ -249,6 +267,9 @@
         "discarded_weight": 0.00798246602951893,
         "sigma2_per_site": 0.03082368010315717,
         "temple_delta_ub": 0.03970719738893433,
+        "temple_disc_nonneg": false,
+        "temple_halfgap_valid": true,
+        "temple_quad_ub": null,
         "temple_valid": true
       },
       {
@@ -258,6 +279,9 @@
         "discarded_weight": 0.0,
         "sigma2_per_site": -8.881784197001252e-16,
         "temple_delta_ub": -1.0830263718234865e-15,
+        "temple_disc_nonneg": true,
+        "temple_halfgap_valid": true,
+        "temple_quad_ub": -1.0830263718234763e-15,
         "temple_valid": true
       }
     ],
@@ -464,6 +488,9 @@
           "discarded_weight": 0.7996649380962334,
           "sigma2_per_site": 0.35885850209955517,
           "temple_delta_ub": null,
+          "temple_disc_nonneg": false,
+          "temple_halfgap_valid": false,
+          "temple_quad_ub": null,
           "temple_valid": false
         },
         {
@@ -472,6 +499,9 @@
           "discarded_weight": 0.5993298761924668,
           "sigma2_per_site": 0.3312222708447894,
           "temple_delta_ub": null,
+          "temple_disc_nonneg": false,
+          "temple_halfgap_valid": false,
+          "temple_quad_ub": null,
           "temple_valid": false
         },
         {
@@ -480,6 +510,9 @@
           "discarded_weight": 0.32758615612905895,
           "sigma2_per_site": 0.35185807619782583,
           "temple_delta_ub": null,
+          "temple_disc_nonneg": false,
+          "temple_halfgap_valid": false,
+          "temple_quad_ub": null,
           "temple_valid": false
         },
         {
@@ -488,6 +521,9 @@
           "discarded_weight": 0.08509653458201828,
           "sigma2_per_site": 0.3726063306736065,
           "temple_delta_ub": null,
+          "temple_disc_nonneg": false,
+          "temple_halfgap_valid": false,
+          "temple_quad_ub": null,
           "temple_valid": false
         },
         {
@@ -496,6 +532,9 @@
           "discarded_weight": 0.016235561588453167,
           "sigma2_per_site": 0.13918923491853574,
           "temple_delta_ub": null,
+          "temple_disc_nonneg": false,
+          "temple_halfgap_valid": false,
+          "temple_quad_ub": null,
           "temple_valid": false
         },
         {
@@ -504,6 +543,9 @@
           "discarded_weight": 0.0010308674279425635,
           "sigma2_per_site": 0.015096523773267645,
           "temple_delta_ub": 0.16880733761842479,
+          "temple_disc_nonneg": false,
+          "temple_halfgap_valid": true,
+          "temple_quad_ub": null,
           "temple_valid": true
         },
         {
@@ -512,6 +554,9 @@
           "discarded_weight": 1.5080221252405944e-05,
           "sigma2_per_site": 0.0004060721033027903,
           "temple_delta_ub": 0.0040963150323951114,
+          "temple_disc_nonneg": false,
+          "temple_halfgap_valid": true,
+          "temple_quad_ub": null,
           "temple_valid": true
         },
         {
@@ -520,6 +565,9 @@
           "discarded_weight": 7.862537848765702e-09,
           "sigma2_per_site": 4.137808868875936e-07,
           "temple_delta_ub": 4.165196593686797e-06,
+          "temple_disc_nonneg": true,
+          "temple_halfgap_valid": true,
+          "temple_quad_ub": 4.166587928985264e-06,
           "temple_valid": true
         }
       ],
@@ -530,6 +578,9 @@
           "discarded_weight": 0.8053502027346913,
           "sigma2_per_site": 0.3403884532032537,
           "temple_delta_ub": null,
+          "temple_disc_nonneg": false,
+          "temple_halfgap_valid": false,
+          "temple_quad_ub": null,
           "temple_valid": false
         },
         {
@@ -538,6 +589,9 @@
           "discarded_weight": 0.61070040546941,
           "sigma2_per_site": 0.30577854481469413,
           "temple_delta_ub": null,
+          "temple_disc_nonneg": false,
+          "temple_halfgap_valid": false,
+          "temple_quad_ub": null,
           "temple_valid": false
         },
         {
@@ -546,6 +600,9 @@
           "discarded_weight": 0.3226609408612913,
           "sigma2_per_site": 0.38646453218721666,
           "temple_delta_ub": null,
+          "temple_disc_nonneg": false,
+          "temple_halfgap_valid": false,
+          "temple_quad_ub": null,
           "temple_valid": false
         },
         {
@@ -554,6 +611,9 @@
           "discarded_weight": 0.08543474920765243,
           "sigma2_per_site": 0.38070925357299634,
           "temple_delta_ub": null,
+          "temple_disc_nonneg": false,
+          "temple_halfgap_valid": false,
+          "temple_quad_ub": null,
           "temple_valid": false
         },
         {
@@ -562,6 +622,9 @@
           "discarded_weight": 0.016905336149245647,
           "sigma2_per_site": 0.1418277942984396,
           "temple_delta_ub": null,
+          "temple_disc_nonneg": false,
+          "temple_halfgap_valid": false,
+          "temple_quad_ub": null,
           "temple_valid": false
         },
         {
@@ -570,6 +633,9 @@
           "discarded_weight": 0.0010069211774611142,
           "sigma2_per_site": 0.013887013790041536,
           "temple_delta_ub": 0.25613354951883066,
+          "temple_disc_nonneg": false,
+          "temple_halfgap_valid": true,
+          "temple_quad_ub": null,
           "temple_valid": true
         },
         {
@@ -578,6 +644,9 @@
           "discarded_weight": 1.906886361204764e-05,
           "sigma2_per_site": 0.00045390978555559514,
           "temple_delta_ub": 0.007173214973248352,
+          "temple_disc_nonneg": false,
+          "temple_halfgap_valid": true,
+          "temple_quad_ub": null,
           "temple_valid": true
         },
         {
@@ -586,6 +655,9 @@
           "discarded_weight": 9.757559486531512e-09,
           "sigma2_per_site": 4.885652167274657e-07,
           "temple_delta_ub": 7.690337206458268e-06,
+          "temple_disc_nonneg": true,
+          "temple_halfgap_valid": true,
+          "temple_quad_ub": 7.697775787767278e-06,
           "temple_valid": true
         }
       ]

@@ -139,7 +139,7 @@ def main():
     ax1.set_yscale("log")
     ax1.set_xlabel("Lattice size L (sites)")
     ax1.set_ylabel("Max variance per site  v_max = Δ² / (4L)")
-    ax1.set_title("(a) Temple–Kato certification ceiling v_max(L)")
+    ax1.set_title("(a) Temple–Kato ceiling v_max(L) (for E ≤ E₀ + Δ/2)")
     ax1.legend(fontsize=7.6)
 
     # Panel (b): Zero-variance extrapolation Case A (overshoot < 0) & Case B (undershoot > 0)

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Theorem 2: Exact PEPS contraction-complexity bounds, Loomis-Whitney 3D
-separator lower bound, reconciliation of literature FLOP/memory exponents, and
-self-contained D=2 PEPS encoding of the planar Ising partition function
-(contextualizing #P-hardness of worst-case PEPS contraction, quant-ph/0611050).
+"""Theorem 2: Discrete Loomis-Whitney graph edge-separator bounds (and their
+exact oblivious contraction-tree consequence), reconciliation of literature
+FLOP/memory exponents, and exact real D=2 PEPS encoding of the zero-field
+planar Ising partition function (a polynomial-time Kasteleyn-Fisher benchmark,
+not a #P-hardness instance).
 """
 import itertools
 import json
@@ -123,10 +124,26 @@ def prove_loomis_whitney_separators():
         "d2_balanced_f_half_coeff_float": lw_2d_half,
         "exact_2x2x2_min_cut_by_size": {str(k): v for k, v in sorted(min_cut_by_size.items())},
         "structured_checks": structured_checks,
-        "exact_contraction_exponent": {
-            "fixed_width_ladder_Lx_const": "D^{Theta(L_x)} = poly(D) independent of L",
-            "2d_square_sqrtL_x_sqrtL": "D^{Omega(L^{1/2})} (LW edge-sep >= (sqrt(2)-1) L^{1/2})",
-            "3d_cube_L13_x_L13_x_L13": "D^{Omega(L^{2/3})} (LW edge-sep >= (3*2^{-2/3}-3/2) L^{2/3})",
+        "oblivious_contraction_tree_bound": {
+            "restricted_model": (
+                "Rooted binary contraction tree whose leaves are vertices of G=[ell]^d and whose "
+                "internal nodes contract two subnetworks into a dense tensor over all cut edges, "
+                "treating every virtual bond of size D as algebraically generic (no cancellation, "
+                "Pfaffian/matchgate rewrite, or low-rank factorization). Walking from the root to "
+                "the larger child until |V(u)| <= 2L/3 yields a node u with |V(u)|/L in (1/3, 2/3]; "
+                "applying Loomis-Whitney to S* = argmin(|V(u)|, L-|V(u)|) gives f* = |S*|/L in (1/3, 1/2] "
+                "with |partial_E V(u)| = |partial_E S*| >= g_d(f*) ell^{d-1}. Since g_d(f) = d f^{(d-1)/d} - df "
+                "is strictly concave (g_d'' < 0) and g_d(1/3) > g_d(1/2) for d=2,3, the minimum on [1/3, 1/2] "
+                "is attained at f* = 1/2, forcing an intermediate tensor of D^{|partial_E V(u)|} entries."
+            ),
+            "fixed_width_ladder_Lx_const": "cut = Theta(L_x) => intermediate tensor D^{Theta(L_x)} = poly(D) independent of L",
+            "2d_square_sqrtL_x_sqrtL": "cut >= (sqrt(2)-1) L^{1/2} => oblivious dense tensor D^{Omega(L^{1/2})}",
+            "3d_cube_L13_x_L13_x_L13": "cut >= (3*2^{-2/3}-3/2) L^{2/3} => oblivious dense tensor D^{Omega(L^{2/3})}",
+            "non_universality_note": (
+                "This edge-separator bound does NOT lower-bound arbitrary exact contraction algorithms. "
+                "The Section 2c zero-field planar Ising D=2 PEPS norm is an explicit 2D counterexample "
+                "whose exact value is computable in poly(L) time by Kasteleyn-Fisher Pfaffian methods."
+            ),
         },
     }
 
@@ -291,50 +308,27 @@ def reconcile_literature_cost_exponents():
 
 
 def verify_d2_peps_ising_encoding():
-    r"""Self-contained D=2 open-grid PEPS representation of the 2D Ising partition
-    function Z(G, K) = sum_{s in {-1,+1}^V} exp(sum_{e=(i,j)} K_{ij} s_i s_j).
+    r"""Self-contained real D=2, d=2 open-grid PEPS representation of the
+    zero-field planar Ising partition function
+      Z(G, {J_e}, beta) = sum_{s in {-1,+1}^V} exp(sum_{e=(i,j)} beta J_{ij} s_i s_j).
 
-    Construction:
-    On every edge e = (i, j), put a symmetric positive bond factor matrix
-      B_e[s_i, s_j] = exp(K_e s_i s_j)  (real symmetric 2x2).
-    For exact amplitude-squared norm <Psi|Psi> = Z(G, 2K) (or Z(G, K) with B_e = sqrt(exp(K_e s_i s_j))):
-      Define local physical dimension d = 2 (spin s_v in {+1, -1}) and virtual D = 2!
-      At vertex v with incident edges e_1,...,e_deg, define tensor:
-        A_v[s_v; a_{e_1},...,a_{e_deg}] = prod_{e ni v} delta_{s_v, a_e} * prod_{e ni v} exp(K_e/4 * ...)
-      Wait: even simpler for ANY signed Ising coupling K_e in R (including spin glass K_e = +/- beta!):
-        Use a factored symmetric matrix M_e of size 2x2 with M_e^T M_e = B_e (for K_e > 0) or
-        general complex matrix M_e = [[sqrt(cosh K_e), sqrt(sinh K_e)], [sqrt(cosh K_e), -sqrt(sinh K_e)]]
-        Wait: check! For any complex K_e (or real K_e = +/- K), put physical site s_v = +/-1:
-        Let edge state be a_e in {0, 1} corresponding to s in {+1, -1}, and attach to vertex v
-        the factor prod_{e=(v,u) with v<u} B_e[s_v, s_u] — wait that couples s_v and s_u directly:
-        using the transfer matrix B_e = [[exp(K_e), exp(-K_e)], [exp(-K_e), exp(K_e)]],
-        compute its exact square-root/Hadamard factorization:
-          B_e = H_2 diag(2 cosh K_e, 2 sinh K_e) H_2 / 2!
-        For ANY K_e in R (positive OR negative!), define the 2x2 complex matrix:
-          W_e[s, a] = (1/sqrt(2)) * [ sqrt(cosh K_e) if a=0,  s * sqrt(sinh K_e) if a=1 ]!
-        (where for K_e < 0, sqrt(sinh K_e) = i sqrt(|sinh K_e|)!)
-        Check: sum_{a=0,1} W_e[s_i, a] W_e[s_j, a] = cosh(K_e) + s_i s_j sinh(K_e) = exp(K_e s_i s_j)!!
-        Then put tensor at vertex v:
-          A_v[s_v; {a_e}_{e ni v}] = prod_{e ni v} W_e[s_v, a_e]  (D = 2, d = 2)!
-        Wait: then <Psi|Psi> = sum_s prod_e |exp(K_e s_i s_j)|^2 = Z(G, 2 Re K_e)!!
-        And even more directly, if we take K_e purely imaginary (K_e = i * theta_e) or choose
-        <+|Psi> = sum_s Psi(s) = Z(G, K_e) with normalized |+> = |+><+|^{\otimes V}:
-        Wait: to encode a **signed** Ising spin-glass Z(G, {J_e}) into a **PEPS norm** <Psi|Psi>
-        with exact D=2, follow Schuch-Wolf-Verstraete-Cirac (quant-ph/0611050):
-        take physical state on each site |s_v>, and contract virtual indices with a factor
-        lambda_e = (1/2) (exp(K_e/2) for a_e = s_v = s_u, wait!):
-        Define vertex tensor A_v[s_v; {a_e}] = delta_{s_v, ...} -> NO, put virtual pair
-        on each edge with W_e(beta/2) so <Psi|Psi> = sum_s prod_e (sum_a W_e[s_i, a] W_e[s_j, a])^2 = Z(G, K_e)
-        when we replace K_e -> K_e / 2!
-        Wait: for **real signed spin-glass** J_e in {+1, -1} (the #P-hard case!), take an edge
-        tensor W_e such that sum_a W_e[s_i, a] W_e[s_j, a] = exp((K_e / 2) s_i s_j) -> squared gives exp(K_e s_i s_j)!
-        Even cleaner: encode Z_exact(G, {J_e}, beta) directly as the **overlap** <+^{\otimes V}|Psi>
-        where |Psi> is an explicit D=2 PEPS, OR as the **norm** <Psi|Psi> of a D=2 PEPS using
-        |Psi> = sum_s [prod_e exp((beta/2) J_e s_i s_j)] |s>!!
-        WAIT: CHECK THAT!!
-          sum_{s} | prod_e exp((beta/2) J_e s_i s_j) |^2 = sum_s prod_e exp(beta J_e s_i s_j) = Z(G, {J_e}, beta)!!
-        IT WORKS FOR **BOTH** FERROMAGNETIC (J_e=+1) **AND** ANTIFERROMAGNETIC/SPIN-GLASS (J_e=-1) REAL COUPLINGS WITH **REAL** D=2 TENSORS, **NO** IMAGINARY NUMBERS NEEDED!!
-        AND the **unnormalized** expectation of a local projector Pi_0 = |+><+|_v gives the marginal Z(s_v = +1) / Z, and an exact D=2 parent/local Hamiltonian expectation encodes #P-hard ratios (quant-ph/0611050)!
+    Setting |Psi> = sum_s [prod_e exp((beta/2) J_e s_i s_j)] |s> yields an exact
+    real D=2, d=2 PEPS with <Psi|Psi> = Z(G, {J_e}, beta) for arbitrary signed
+    couplings J_e in {+1, -1} (using e.g. rank-2 asymmetric edge factors
+    L_e = I_2, R_e = B_e with B_e[s_i, s_j] = r^{J_e s_i s_j}, r = exp(beta/2)).
+
+    IMPORTANT COMPLEXITY CLARIFICATION:
+    Because these instances are planar and have ZERO magnetic field, their
+    partition functions (even with arbitrary signed couplings J_e in {+1, -1})
+    are computable in EXACT POLYNOMIAL TIME via Kasteleyn-Fisher Pfaffian
+    methods (Kasteleyn 1961; Fisher 1966). Thus these 3x3 and 4x3 checks serve
+    solely as exact algebraic verification benchmarks of the D=2 PEPS encoding
+    (and as a 2D counterexample showing that the Section 2a edge-separator
+    bound does not lower-bound all exact contraction algorithms). They do NOT
+    demonstrate hardness of small-D PEPS contraction. For actual worst-case
+    hardness of general PEPS contraction/norm (#P-complete) and creation
+    (PP-complete), see Schuch, Wolf, Verstraete, Cirac (quant-ph/0611050v2),
+    which uses non-planar/postselected instances rather than zero-field planar Ising.
     """
     # Exact Fraction verification for rational exp(beta/2) = r (e.g., r = 2 => e^{beta} = 4, e^{-beta} = 1/4)!
     # Use W_e[s, a] factorized over Q(sqrt(cosh), sqrt(sinh)) -- or directly in exact Fractions via
@@ -457,18 +451,26 @@ def verify_d2_peps_ising_encoding():
 
     return {
         "encoding": "Exact real D=2, d=2 PEPS with <Psi|Psi> = Z_Ising(G, {J_e}, beta) for arbitrary J_e in {+1, -1}",
-        "complexity_reference": "Schuch, Wolf, Verstraete, Cirac (2007), arXiv:quant-ph/0611050 (PEPS norm/contraction #P-complete, creation PP-complete)",
-        "test_3x3_spin_glass": res_3x3,
-        "test_4x3_spin_glass": res_4x3,
+        "is_hardness_instance": False,
+        "exact_algorithm_class": "Polynomial time via Kasteleyn-Fisher Pfaffian methods (zero-field planar Ising with arbitrary signs J_e in {+1, -1}).",
+        "complexity_clarification": (
+            "These 3x3 and 4x3 zero-field planar Ising examples do NOT demonstrate small-D contraction hardness; "
+            "they serve as exact algebraic verification benchmarks and as a 2D counterexample to interpreting "
+            "the Section 2a graph edge-separator bound as a lower bound over all exact algorithms. "
+            "Worst-case #P-completeness of general PEPS contraction (arXiv:quant-ph/0611050v2) requires "
+            "non-Pfaffian instances (e.g., longitudinal fields or non-planar/postselected gadgets)."
+        ),
+        "test_3x3_zero_field_planar_ising": res_3x3,
+        "test_4x3_zero_field_planar_ising": res_4x3,
     }
 
 
 def main():
     out = {
-        "theorem": "PC-1731 Theorem 2: Loomis-Whitney 3D separator bounds, PEPS FLOP/delta exponent matrix, and D=2 Ising #P-hardness gadget",
+        "theorem": "PC-1731 Theorem 2: Loomis-Whitney graph edge separators (oblivious contraction-tree bound), PEPS FLOP/delta matrix, and zero-field planar Ising D=2 PEPS benchmark",
         "part_2a_loomis_whitney_separators": prove_loomis_whitney_separators(),
         "part_2b_literature_cost_matrix": reconcile_literature_cost_exponents(),
-        "part_2c_d2_peps_ising_gadget": verify_d2_peps_ising_encoding(),
+        "part_2c_d2_peps_ising_benchmark": verify_d2_peps_ising_encoding(),
     }
     out_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "results_t2.json")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
@@ -479,8 +481,8 @@ def main():
     print("Lukin-Sotnikov poly:", out["part_2b_literature_cost_matrix"]["lukin_sotnikov_exact_poly"])
     print("Chen Table S3 fPEPS L-exp:", round(out["part_2b_literature_cost_matrix"]["chen_tableS3_fpeps_amp_L_exponent"], 4),
           "det L-exp:", round(out["part_2b_literature_cost_matrix"]["chen_tableS3_det_amp_L_exponent"], 4))
-    print("3x3 Ising glass E_min:", out["part_2c_d2_peps_ising_gadget"]["test_3x3_spin_glass"]["ground_energy"],
-          "deg:", out["part_2c_d2_peps_ising_gadget"]["test_3x3_spin_glass"]["ground_degeneracy"])
+    print("3x3 planar Ising E_min:", out["part_2c_d2_peps_ising_benchmark"]["test_3x3_zero_field_planar_ising"]["ground_energy"],
+          "deg:", out["part_2c_d2_peps_ising_benchmark"]["test_3x3_zero_field_planar_ising"]["ground_degeneracy"])
 
 
 if __name__ == "__main__":
