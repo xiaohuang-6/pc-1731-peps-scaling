@@ -1,0 +1,294 @@
+{
+  "part_2a_loomis_whitney_separators": {
+    "d2_balanced_f_half_coeff_exact": "sqrt(2) - 1",
+    "d2_balanced_f_half_coeff_float": 0.41421356237309503,
+    "d3_balanced_f_half_coeff_exact": "-3/2 + 3*2**(1/3)/2",
+    "d3_balanced_f_half_coeff_float": 0.38988157484230973,
+    "d3_lw_at_f_third": 0.44224957030740836,
+    "d3_lw_at_f_twothirds": 0.28942848510666375,
+    "d3_lw_formula": "|partial_E S| >= 3 k^{2/3} - 3 k / ell = (3 f^{2/3} - 3 f) ell^2",
+    "d3_lw_max_at_f": "8/27",
+    "d3_lw_max_coeff": 0.4444444444444444,
+    "exact_2x2x2_min_cut_by_size": {
+      "1": 3,
+      "2": 4,
+      "3": 5,
+      "4": 4,
+      "5": 5,
+      "6": 4,
+      "7": 3
+    },
+    "exact_contraction_exponent": {
+      "2d_square_sqrtL_x_sqrtL": "D^{Omega(L^{1/2})} (LW edge-sep >= (sqrt(2)-1) L^{1/2})",
+      "3d_cube_L13_x_L13_x_L13": "D^{Omega(L^{2/3})} (LW edge-sep >= (3*2^{-2/3}-3/2) L^{2/3})",
+      "fixed_width_ladder_Lx_const": "D^{Theta(L_x)} = poly(D) independent of L"
+    },
+    "structured_checks": [
+      {
+        "cut": 9,
+        "ell": 3,
+        "family": "slab",
+        "k": 9,
+        "lw_bound": 3.9802
+      },
+      {
+        "cut": 24,
+        "ell": 3,
+        "family": "ball",
+        "k": 19,
+        "lw_bound": 4.0
+      },
+      {
+        "cut": 12,
+        "ell": 3,
+        "family": "octant",
+        "k": 8,
+        "lw_bound": 4.0
+      },
+      {
+        "cut": 54,
+        "ell": 3,
+        "family": "checker",
+        "k": 14,
+        "lw_bound": 3.5863
+      },
+      {
+        "cut": 16,
+        "ell": 4,
+        "family": "slab",
+        "k": 32,
+        "lw_bound": 6.2381
+      },
+      {
+        "cut": 48,
+        "ell": 4,
+        "family": "ball",
+        "k": 32,
+        "lw_bound": 6.2381
+      },
+      {
+        "cut": 27,
+        "ell": 4,
+        "family": "octant",
+        "k": 27,
+        "lw_bound": 6.75
+      },
+      {
+        "cut": 144,
+        "ell": 4,
+        "family": "checker",
+        "k": 32,
+        "lw_bound": 6.2381
+      },
+      {
+        "cut": 25,
+        "ell": 5,
+        "family": "slab",
+        "k": 50,
+        "lw_bound": 10.7163
+      },
+      {
+        "cut": 72,
+        "ell": 5,
+        "family": "ball",
+        "k": 81,
+        "lw_bound": 10.9901
+      },
+      {
+        "cut": 48,
+        "ell": 5,
+        "family": "octant",
+        "k": 64,
+        "lw_bound": 9.888
+      },
+      {
+        "cut": 300,
+        "ell": 5,
+        "family": "checker",
+        "k": 63,
+        "lw_bound": 9.7947
+      },
+      {
+        "cut": 36,
+        "ell": 6,
+        "family": "slab",
+        "k": 108,
+        "lw_bound": 14.0357
+      },
+      {
+        "cut": 120,
+        "ell": 6,
+        "family": "ball",
+        "k": 136,
+        "lw_bound": 15.6991
+      },
+      {
+        "cut": 75,
+        "ell": 6,
+        "family": "octant",
+        "k": 125,
+        "lw_bound": 15.1944
+      },
+      {
+        "cut": 540,
+        "ell": 6,
+        "family": "checker",
+        "k": 108,
+        "lw_bound": 14.0357
+      }
+    ]
+  },
+  "part_2b_literature_cost_matrix": {
+    "algorithms": [
+      {
+        "alpha_L_with_L_pow_a_error": "3*a/2 + 1",
+        "alpha_delta_eq_q_over_b": 1.5,
+        "b_illustrative": 4.0,
+        "chi_rule": "chi ~ D (implicit in D^6)",
+        "id": "chan_2407_11235_vmc_j1j2",
+        "model": "2D J1-J2 (J2/J1=0.5, 16x16)",
+        "q_D": 6.0,
+        "r_L": 1.0,
+        "source": "arXiv:2407.11235v1 pp. 32, 34 Fig. 4(a)",
+        "stated_cost_expr": "D**6*L"
+      },
+      {
+        "alpha_L_with_L_pow_a_error": "4*a + 1",
+        "alpha_delta_eq_q_over_b": 4.0,
+        "b_illustrative": 1.5,
+        "chi_rule": "chi ~ D",
+        "id": "chan_2407_11235_vmc_hubbard",
+        "model": "2D Hubbard U=8, 1/8 doped (16x4, 16x8)",
+        "q_D": 6.0,
+        "r_L": 1.0,
+        "source": "arXiv:2407.11235v1 pp. 32, 34 Fig. 4(b)",
+        "stated_cost_expr": "D**6*L"
+      },
+      {
+        "alpha_L_with_L_pow_a_error": "4*a + 2",
+        "alpha_delta_eq_q_over_b": 4.0,
+        "b_illustrative": 1.5,
+        "chi_rule": "chi = 3 D",
+        "id": "lee_2208_02199_s62_vmc",
+        "model": "2D Hubbard U=8, 1/8 doped (16x4)",
+        "q_D": 6.0,
+        "r_L": 2.0,
+        "source": "arXiv:2208.02199v3 SI S6.2 (PDF p. 63)",
+        "stated_cost_expr": "D**4*L**2*chi**2"
+      },
+      {
+        "alpha_L_with_L_pow_a_error": "16*a/3 + 2",
+        "alpha_delta_eq_q_over_b": 5.333333333333333,
+        "b_illustrative": 1.5,
+        "chi_rule": "chi = 2 D^2",
+        "id": "lee_2208_02199_s61_peps_dmrg",
+        "model": "2D Hubbard U=8 (4x4, 4x8, 4x16)",
+        "q_D": 8.0,
+        "r_L": 2.0,
+        "source": "arXiv:2208.02199v3 SI S6.1 (PDF p. 60)",
+        "stated_cost_expr": "D**4*L**2*chi**2"
+      },
+      {
+        "alpha_L_with_L_pow_a_error": "3*a + 1",
+        "alpha_delta_eq_q_over_b": 3.0,
+        "b_illustrative": 2.0,
+        "chi_rule": "fixed chi in {192,256,384} at D<=16 (if chi~D: D^6; if chi~D^2: D^9)",
+        "id": "chen_2610_30321_fpeps_cluster",
+        "model": "2D Hubbard 16x16 PBC U=8, t'=0, 1/8 doped (per bond, N_b=2L)",
+        "q_D": 6.0,
+        "r_L": 1.0,
+        "source": "arXiv:2610.30321v3 Sec. VI.A (PDF p. 25)",
+        "stated_cost_expr": "D**3*L*chi**3"
+      },
+      {
+        "alpha_L_with_L_pow_a_error": "4*a + 1",
+        "alpha_delta_eq_q_over_b": 4.0,
+        "b_illustrative": 2.0,
+        "chi_rule": "if chi~D: D^8; if chi~D^2: D^11",
+        "id": "chen_2610_30321_fpeps_full",
+        "model": "2D Hubbard 16x16 PBC full boundary contraction (per bond, N_b=2L)",
+        "q_D": 8.0,
+        "r_L": 1.0,
+        "source": "arXiv:2610.30321v3 Sec. VI.A (PDF p. 25)",
+        "stated_cost_expr": "D**5*L*chi**3"
+      },
+      {
+        "alpha_L_with_L_pow_a_error": "6*a",
+        "alpha_delta_eq_q_over_b": 6.0,
+        "b_illustrative": 2.0,
+        "chi_rule": "chi_b = 2 D, chi = chi_b^2 = 4 D^2",
+        "id": "lukin_2405_01489_3d_ctmrg",
+        "model": "3D cubic Heisenberg iPEPS (single-layer 4x4 CTMRG)",
+        "q_D": 12.0,
+        "r_L": 0.0,
+        "source": "arXiv:2405.01489v2 Sec. II (PDF p. 6)",
+        "stated_cost_expr": "D**3*chi**3*chi_b**3 + chi**2*(D**6 + D**2*chi_b**4)"
+      }
+    ],
+    "chan_vs_lee_s62_L_factor_discrepancy": "L (Chan 2407.11235 states O(L D^6) vs Lee 2208.02199 S6.2 O(L_x^2 L_y^2 chi^2 D^4) = O(L^2 D^6))",
+    "chen_full_over_cluster_at_D16": 256.0,
+    "chen_tableS3_det_amp_L_exponent": 2.4213562416268934,
+    "chen_tableS3_fpeps_amp_L_exponent": 0.9195820600534294,
+    "heisenberg_3d_kappa_xi_sensitivity": [
+      {
+        "b_eff_4kappa": 1.0,
+        "cost_exp_12_over_b": 12.0,
+        "cost_multiplier_for_10x_smaller_delta": 1000000000000.0,
+        "kappa_xi": 0.25
+      },
+      {
+        "b_eff_4kappa": 1.3333,
+        "cost_exp_12_over_b": 9.0,
+        "cost_multiplier_for_10x_smaller_delta": 1000000000.0,
+        "kappa_xi": 0.3333
+      },
+      {
+        "b_eff_4kappa": 2.0,
+        "cost_exp_12_over_b": 6.0,
+        "cost_multiplier_for_10x_smaller_delta": 1000000.0,
+        "kappa_xi": 0.5
+      },
+      {
+        "b_eff_4kappa": 3.0,
+        "cost_exp_12_over_b": 4.0,
+        "cost_multiplier_for_10x_smaller_delta": 10000.0,
+        "kappa_xi": 0.75
+      },
+      {
+        "b_eff_4kappa": 4.0,
+        "cost_exp_12_over_b": 3.0,
+        "cost_multiplier_for_10x_smaller_delta": 1000.0,
+        "kappa_xi": 1.0
+      }
+    ],
+    "lee_s61_exact_poly": "4*D**8*L**2",
+    "lee_s62_exact_poly": "9*D**6*L**2",
+    "lukin_sotnikov_exact_poly": "512*D**12 + 272*D**10"
+  },
+  "part_2c_d2_peps_ising_gadget": {
+    "complexity_reference": "Schuch, Wolf, Verstraete, Cirac (2007), arXiv:quant-ph/0611050 (PEPS norm/contraction #P-complete, creation PP-complete)",
+    "encoding": "Exact real D=2, d=2 PEPS with <Psi|Psi> = Z_Ising(G, {J_e}, beta) for arbitrary J_e in {+1, -1}",
+    "test_3x3_spin_glass": {
+      "Z_exact_fraction": "1263187723553/262144",
+      "Z_float": 4818678.7550086975,
+      "Z_peps_minus_brute": 0,
+      "grid": "3x3",
+      "ground_degeneracy": 4,
+      "ground_energy": -10,
+      "num_edges": 12,
+      "r_exp_beta_over_2": "2",
+      "spin_00_exact_fraction": "0/1",
+      "spin_00_expectation": 0.0
+    },
+    "test_4x3_spin_glass": {
+      "Z_exact_fraction": "14642262154465650600084997/21322716022447276032",
+      "Z_float": 686697.7986787028,
+      "Z_peps_minus_brute": 0,
+      "grid": "4x3",
+      "r_exp_beta_over_2": "3/2",
+      "spin_00_exact_fraction": "0/1",
+      "spin_00_expectation": 0.0
+    }
+  },
+  "theorem": "PC-1731 Theorem 2: Loomis-Whitney 3D separator bounds, PEPS FLOP/delta exponent matrix, and D=2 Ising #P-hardness gadget"
+}

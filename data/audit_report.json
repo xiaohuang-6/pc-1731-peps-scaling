@@ -1,0 +1,313 @@
+{
+  "audit_summary": {
+    "checked_by_calculation_count": 13,
+    "consistent_count": 5,
+    "deleted_unrelated_search_hits": [
+      "arXiv:1812.06954 (Khan & Trivedi superconductor-insulator)",
+      "arXiv:1908.08011 (Choi et al. differential evolution)"
+    ],
+    "flagged_count": 8,
+    "hardcoded_booleans": 0,
+    "manual_reading_only_count": 19
+  },
+  "checked_by_calculation": [
+    {
+      "category": "checked_by_calculation",
+      "computed_value": 2.5642023346303473,
+      "flag_reason": "Power-law WLS chi2/dof = 160.73 (strongly rejected at printed MC errors; beta(D=4..14)=1.547, beta(D=6..14)=1.383).",
+      "id": "AUD-01",
+      "note": "delta(4)/delta(8)=2.9346, delta(6)/delta(12)=2.5642; WLS beta(D=4..14)=1.5466",
+      "page": "2208.02199 PDF p.62; 2407.11235 p.34",
+      "printed_claim": "4x16 1/8-doped PEPS-VMC gaps fall as D^{-1.5} (doubling factor 2^1.5 = 2.8284)",
+      "reference_value": 2.8284271247461903,
+      "rel_diff": 0.09341757042425242,
+      "rel_tol": 0.05,
+      "source": "arXiv:2208.02199v3 Table S4/S5 vs arXiv:2407.11235v1 Fig. 4(b)",
+      "status": "flagged"
+    },
+    {
+      "category": "checked_by_calculation",
+      "computed_value": 2.0,
+      "flag_reason": "Full factor-of-L exponent mismatch (L^2 vs L) between Lee et al. SI S6.2 and Chan (2024) p. 32.",
+      "id": "AUD-02",
+      "note": "Discrepancy of a full factor of L between O(L D^6) and O(L^2 D^6) unless environment updates are amortized per sweep.",
+      "page": "2407.11235 p.32; 2208.02199 PDF p.63",
+      "printed_claim": "Chan quotes PEPS-VMC cost O(L D^6); Lee et al. SI S6.2 states O(L_x^2 L_y^2 chi^2 D^4) with chi = 3 D",
+      "reference_value": 1.0,
+      "rel_diff": 1.0,
+      "rel_tol": 0.01,
+      "source": "arXiv:2407.11235v1 vs arXiv:2208.02199v3 SI S6.2",
+      "status": "flagged"
+    },
+    {
+      "category": "checked_by_calculation",
+      "computed_value": 1.5,
+      "flag_reason": "Self-reference caveat: Fig. 4(a) uses PEPS D=10 as the ground-energy reference rather than an independent certified bound.",
+      "id": "AUD-03",
+      "note": "Algebraically consistent exponent ratio 6/4 = 1.5; note D=10 PEPS is used as self-reference, not an independent lower bound.",
+      "page": "p.34",
+      "printed_claim": "eps ~ 1/D^4 and cost ~ D^6 ~ 1/eps^{1.5}",
+      "reference_value": 1.5,
+      "rel_diff": 0.0,
+      "rel_tol": 1e-06,
+      "source": "arXiv:2407.11235v1 Fig. 4(a)",
+      "status": "flagged"
+    },
+    {
+      "category": "checked_by_calculation",
+      "computed_value": 4.0,
+      "flag_reason": "",
+      "id": "AUD-04",
+      "note": "Algebraically consistent exponent ratio 6/1.5 = 4.0 (conditional on L-scaling in AUD-02 and asymptotic persistence).",
+      "page": "p.34",
+      "printed_claim": "eps ~ 1/D^{1.5} and cost ~ D^6 ~ 1/eps^4",
+      "reference_value": 4.0,
+      "rel_diff": 0.0,
+      "rel_tol": 1e-06,
+      "source": "arXiv:2407.11235v1 Fig. 4(b)",
+      "status": "consistent"
+    },
+    {
+      "category": "checked_by_calculation",
+      "computed_value": 12.0,
+      "flag_reason": "",
+      "id": "AUD-05",
+      "note": "Exact substitution with chi_b=2D, chi=4D^2 gives 512*D**12 + 272*D**10.",
+      "page": "p.6",
+      "printed_claim": "chi^3 D^3 chi_b^3 + chi^2(D^6 + D^2 chi_b^4) with chi_b ~ D and chi ~ chi_b^2 scales as D^{12}",
+      "reference_value": 12.0,
+      "rel_diff": 0.0,
+      "rel_tol": 1e-06,
+      "source": "arXiv:2405.01489v2 Sec. II",
+      "status": "consistent"
+    },
+    {
+      "category": "checked_by_calculation",
+      "computed_value": -0.90237,
+      "flag_reason": "Theorem 1 proves exact continuum 3D massive-magnon corrections scale as xi^{-4} ln(2*Lambda*xi) and xi^{-2} ln(2*Lambda*xi), not pure power laws.",
+      "id": "AUD-06",
+      "note": "z_E=1.97 sigma, z_m2=1.00 sigma (both within 2 sigma); Theorem 1 proves continuum 3D massive-magnon shift has a ln(2 Lambda xi) factor omitted in Eqs. (2)-(3).",
+      "page": "p.8",
+      "printed_claim": "E_iPEPS = -0.90237(2) vs E_QMC = -0.902325(11); m^2_iPEPS = 0.1781(3) vs m^2_QMC = 0.1786(4)",
+      "reference_value": -0.902325,
+      "rel_diff": 4.9871166154059496e-05,
+      "rel_tol": 0.0001,
+      "source": "arXiv:2405.01489v2 Sec. III Eqs. (2)-(3) & Fig. 11",
+      "status": "flagged"
+    },
+    {
+      "category": "checked_by_calculation",
+      "computed_value": 0.0,
+      "flag_reason": "",
+      "id": "AUD-07",
+      "note": "Computed [8, 14, 20] vs printed [8, 14, 20].",
+      "page": "PDF p.64 (printed p.40)",
+      "printed_claim": "chi = D^2 + 4 rounded to nearest even integer yields {8, 14, 20} for D = {2, 3, 4}",
+      "reference_value": 0.0,
+      "rel_diff": 0.0,
+      "rel_tol": 1e-09,
+      "source": "arXiv:2208.02199v3 SI S6.3",
+      "status": "consistent"
+    },
+    {
+      "category": "checked_by_calculation",
+      "computed_value": -0.7602,
+      "flag_reason": "fPEPS extrapolation (-0.7602(14)) lies 0.0020 (1.28 sigma) above NN-GPEPS extrapolation (-0.7622(7)) and barely matches the variational NN-GPEPS upper bound (-0.760115(11)).",
+      "id": "AUD-08",
+      "note": "Gap fPEPS(D=16) - NN-GPEPS(var) = 0.005615; extrap difference = 0.0020 (1.28 sigma).",
+      "page": "PDF pp.27, 29",
+      "printed_claim": "16x16 PBC U=8, t'=0, 1/8 doped: fPEPS extrap -0.7602(14) vs NN-GPEPS (N_v=4) var -0.760115(11) & extrap -0.7622(7)",
+      "reference_value": -0.7622,
+      "rel_diff": 0.0026239832065074807,
+      "rel_tol": 0.001,
+      "source": "arXiv:2610.30321v3 Table S4 & Fig. S9 (Dec 2026)",
+      "status": "flagged"
+    },
+    {
+      "category": "checked_by_calculation",
+      "computed_value": 256.0,
+      "flag_reason": "",
+      "id": "AUD-09",
+      "note": "At D=16, chi=384, full boundary costs 256x more per target bond than cluster boundary (before BP environment error).",
+      "page": "PDF p.25",
+      "printed_claim": "Cluster boundary contraction O(D^3 chi^3) vs full boundary O(D^5 chi^3) at D=16 gives factor D^2 = 256",
+      "reference_value": 256.0,
+      "rel_diff": 0.0,
+      "rel_tol": 1e-06,
+      "source": "arXiv:2610.30321v3 Sec. VI.A",
+      "status": "consistent"
+    },
+    {
+      "category": "checked_by_calculation",
+      "computed_value": 0.9195820600534294,
+      "flag_reason": "Determinant empirical fit across 8^2..64^2 is N^2.42 (pre-asymptotic GPU overhead below O(N^3)).",
+      "id": "AUD-10",
+      "note": "Log-log fitted single-amplitude exponents: fPEPS=0.920, determinant=2.421 (2N..4N amps/sample => O(N^2) per VMC step without env reuse).",
+      "page": "PDF pp.22-23",
+      "printed_claim": "Single-amplitude fPEPS (D=chi=4) scales as O(N) across 8^2..64^2 while determinant scales as O(N^3)",
+      "reference_value": 1.0,
+      "rel_diff": 0.08041793994657065,
+      "rel_tol": 0.12,
+      "source": "arXiv:2610.30321v3 Table S3 & Fig. S6",
+      "status": "flagged"
+    },
+    {
+      "category": "checked_by_calculation",
+      "computed_value": 0.013700000000000045,
+      "flag_reason": "Optimization deficit E_SU - E_DMRG is strictly positive at every (L, D), up to 0.0323/site (14.7%-154.4% of DMRG error).",
+      "id": "AUD-11",
+      "note": "SU minus DMRG ranges from 0.0137 to 0.0323 per site across all 16 common (L, D) points (14.7%-154.4% of DMRG error).",
+      "page": "PDF p.62 (printed p.38)",
+      "printed_claim": "PEPS-SU energy vs PEPS-DMRG energy at identical (L, D) on 4x4, 4x8, 4x16 1/8-doped Hubbard",
+      "reference_value": 0.0,
+      "rel_diff": 0.013700000000000045,
+      "rel_tol": 0.0001,
+      "source": "arXiv:2208.02199v3 Table S4",
+      "status": "flagged"
+    },
+    {
+      "category": "checked_by_calculation",
+      "computed_value": 0.00024647999999993786,
+      "flag_reason": "Reference uncertainty 0.00005 is ~5x smaller than the remaining extrapolation gap 0.000246 from D=9000.",
+      "id": "AUD-12",
+      "note": "D=9000 lies 0.000246/site (4.93 sigma_extrap) above the extrapolated reference.",
+      "page": "PDF p.62 (printed p.38)",
+      "printed_claim": "4x16 MPS-DMRG D=9000 (-0.68530352) vs extrapolated -0.68555(5)",
+      "reference_value": 0.0,
+      "rel_diff": 0.00024647999999993786,
+      "rel_tol": 0.0002,
+      "source": "arXiv:2208.02199v3 Table S5",
+      "status": "flagged"
+    },
+    {
+      "category": "checked_by_calculation",
+      "computed_value": 0.022439002990722656,
+      "flag_reason": "",
+      "id": "AUD-13",
+      "note": "Exact operator-norm bound at ell=16 (N=256) is 0.022439 J (vs asymptotic 6J/N = 0.023438 J); unique gapped hypothesis excludes 3D Neel Heisenberg and omits finding/contracting cost.",
+      "page": "p.3",
+      "printed_claim": "min ||Phi/||Phi|| - e^{i theta} Omega|| <= ell^{-1} on ell x ell open square grid implies delta <= 6J / ell^2",
+      "reference_value": 0.0234375,
+      "rel_diff": 0.0426025390625,
+      "rel_tol": 0.1,
+      "source": "OpenAI Sept 24, 2026 preprint Theorem 1.1",
+      "status": "consistent"
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "claim": "Leaves large-D 3D cubic Heisenberg scaling explicitly conjectural; calls 4x16 Hubbard consistent with 1/poly(D).",
+      "id": "MAN-01",
+      "pages": "pp.14-15, Fig. 4",
+      "source": "arXiv:2208.02199v3"
+    },
+    {
+      "claim": "PEPS-DMRG uses quimb, U(1) symmetry, chi = 2 D^2, and reuses intermediates to reach O(L_x^2 L_y^2) scaling in system size.",
+      "id": "MAN-02",
+      "pages": "PDF p.60 (SI S6.1)",
+      "source": "arXiv:2208.02199v3"
+    },
+    {
+      "claim": "SU contraction error at fixed D=8 is insensitive to square size 4^2..16^2 using chi=2^8 as self-reference.",
+      "id": "MAN-03",
+      "pages": "PDF p.61 (Fig. S12)",
+      "source": "arXiv:2208.02199v3"
+    },
+    {
+      "claim": "3D cubic Heisenberg single-layer 4x4 CTMRG reaches D=7, chi_b=16, chi~200; D=3 (xi=0.53, E=-0.89960, m^2=0.1935) excluded from linear fit.",
+      "id": "MAN-04",
+      "pages": "pp.6-8, Figs. 8-11",
+      "source": "arXiv:2405.01489v2"
+    },
+    {
+      "claim": "Quotes empirical poly(L)poly(1/eps) optimism while flagging strong system dependence and fermion hardness vs spins.",
+      "id": "MAN-05",
+      "pages": "pp.32-34, Fig. 4",
+      "source": "arXiv:2407.11235v1"
+    },
+    {
+      "claim": "Reports near-degeneracy at milli-t scale between stripes and d-wave SC on up to 1024 sites (16x16..32x32 PBC); pure fPEPS uses SU + BP gauge weights + cluster boundary.",
+      "id": "MAN-06",
+      "pages": "pp.1, 20-29",
+      "source": "arXiv:2610.30321v3"
+    },
+    {
+      "claim": "Uses linear zero-variance extrapolation E ~ E_0 + k sigma^2 on NN-fPEPS training curve for 16x4 t'=0 reference -0.76722(6).",
+      "id": "MAN-07",
+      "pages": "PDF p.28 (Sec. VII.A)",
+      "source": "arXiv:2610.30321v3"
+    },
+    {
+      "claim": "Vlaar & Corboz (2021) 3D cubic Heisenberg iPEPS (D=2..4) extrapolates E=-0.9024(1), m^2=0.1826(2) vs QMC -0.902325(11), 0.1786(4).",
+      "id": "MAN-08",
+      "pages": "pp.1-10",
+      "source": "arXiv:2102.06715v1"
+    },
+    {
+      "claim": "Rader & Lauchli (2018) establish 2D finite-correlation-length scaling Delta e ~ 1/xi^3, Delta m^2 ~ 1/xi for 2D Goldstone phases.",
+      "id": "MAN-09",
+      "pages": "pp.9-10, Eq. (17)",
+      "source": "arXiv:1803.08566v1"
+    },
+    {
+      "claim": "Vanhecke, Hasik, Verstraete, Vanderstraeten develop a finite-correlation-length scaling hypothesis for iPEPS.",
+      "id": "MAN-10",
+      "pages": "p.1",
+      "source": "arXiv:2102.03143v3"
+    },
+    {
+      "claim": "Schuch, Wolf, Verstraete, Cirac (2007) prove PEPS contraction is #P-complete and creating arbitrary PEPS is PP-complete.",
+      "id": "MAN-11",
+      "pages": "pp.1-5",
+      "source": "arXiv:quant-ph/0611050v2"
+    },
+    {
+      "claim": "Molnar, Schuch, Verstraete, Cirac (2015) prove PEPO approximation of local Gibbs states with polynomial bond dimension at fixed beta.",
+      "id": "MAN-12",
+      "pages": "p.1",
+      "source": "arXiv:1406.2973v1"
+    },
+    {
+      "claim": "Ge, Molnar, Cirac (2016) prove rapid adiabatic preparation of injective PEPS and Gibbs states under gap/mixing assumptions.",
+      "id": "MAN-13",
+      "pages": "p.1",
+      "source": "arXiv:1508.00570v2"
+    },
+    {
+      "claim": "De Meyer et al. (Nov 2026) extend cluster expansions to 2D fermionic PEPO Gibbs states.",
+      "id": "MAN-14",
+      "pages": "p.1",
+      "source": "arXiv:2602.22113v2"
+    },
+    {
+      "claim": "Scheb & Noack (2023) study finite PEPS for the 2D Hubbard model up to D=8 (SU(2) D=6).",
+      "id": "MAN-15",
+      "pages": "p.1",
+      "source": "arXiv:2302.04192v1"
+    },
+    {
+      "claim": "Prior accepted Grade-C partial result: row-by-row boundary-MPS contraction error bound for fixed finite open PEPS; leaves variational energy vs D open.",
+      "id": "MAN-16",
+      "pages": "GitHub",
+      "source": "OpenRSI issue #4439 (PCR-4439)"
+    },
+    {
+      "claim": "Prior open review: clarifies couplings, BCs, sector, ladder vs square, unbiased estimator false-pass; reports 8-site checks.",
+      "id": "MAN-17",
+      "pages": "GitHub",
+      "source": "OpenRSI issue #4880"
+    },
+    {
+      "claim": "Prior accepted partial result (2026-12-29): constructive cluster-expansion trial states with log D = O(1/delta) uniformly in L, cost poly(L) exp(O(delta^{-d})).",
+      "id": "MAN-18",
+      "pages": "GitHub",
+      "source": "OpenRSI issue #13783"
+    },
+    {
+      "claim": "Recent periodic/finite PEPS contraction improvements and TNS+GFMC hybrid methods (contextual survey; no numerical values extracted).",
+      "id": "MAN-19",
+      "pages": "p.1 each",
+      "source": "arXiv:2407.15333v1 & arXiv:2511.01039v1 & arXiv:2006.15608v2"
+    }
+  ]
+}

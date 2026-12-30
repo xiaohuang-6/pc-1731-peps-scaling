@@ -1,0 +1,186 @@
+{
+  "passed": 36,
+  "tests": [
+    {
+      "description": "Refuses python3 -O on prove_theorem_1.py (exit 2)",
+      "id": "T01",
+      "rejected": true
+    },
+    {
+      "description": "Refuses python3 -O on prove_theorem_2.py (exit 2)",
+      "id": "T02",
+      "rejected": true
+    },
+    {
+      "description": "Refuses python3 -O on prove_theorem_3.py (exit 2)",
+      "id": "T03",
+      "rejected": true
+    },
+    {
+      "description": "Refuses python3 -O on prove_theorem_4.py (exit 2)",
+      "id": "T04",
+      "rejected": true
+    },
+    {
+      "description": "Refuses python3 -O on prove_theorem_5.py (exit 2)",
+      "id": "T05",
+      "rejected": true
+    },
+    {
+      "description": "Refuses python3 -O on audit_literature.py (exit 2)",
+      "id": "T06",
+      "rejected": true
+    },
+    {
+      "description": "Refuses python3 -O on make_figures.py (exit 2)",
+      "id": "T07",
+      "rejected": true
+    },
+    {
+      "description": "Refuses PYTHONOPTIMIZE=1 on prove_theorem_1.py (exit 2)",
+      "id": "T08",
+      "rejected": true
+    },
+    {
+      "description": "Refuses PYTHONOPTIMIZE=1 on verify.sh (exit 2)",
+      "id": "T09",
+      "rejected": true
+    },
+    {
+      "description": "Tampered nonzero O(mu^2) term rejected",
+      "id": "T10",
+      "rejected": true
+    },
+    {
+      "description": "Tampered d=2 Goldstone integral prefactor rejected",
+      "id": "T11",
+      "rejected": true
+    },
+    {
+      "description": "Tampered d=3 Coleman-Weinberg log prefactor rejected",
+      "id": "T12",
+      "rejected": true
+    },
+    {
+      "description": "Pure xi^-4 (dropping ln xi) fails 3D xi-scan monotonicity",
+      "id": "T13",
+      "rejected": true
+    },
+    {
+      "description": "Tampered SU(2) tower constant 1 - 3 ln 2 rejected",
+      "id": "T14",
+      "rejected": true
+    },
+    {
+      "description": "Tampered 3D Loomis-Whitney coefficient rejected",
+      "id": "T15",
+      "rejected": true
+    },
+    {
+      "description": "False 2x2x2 balanced cut < 4 rejected",
+      "id": "T16",
+      "rejected": true
+    },
+    {
+      "description": "Tampered Lukin-Sotnikov D^12 leading coeff (512) rejected",
+      "id": "T17",
+      "rejected": true
+    },
+    {
+      "description": "Tampered Ising spin-glass zero-field magnetization != 0 rejected",
+      "id": "T18",
+      "rejected": true
+    },
+    {
+      "description": "False claim ZVE always upper-bounds E0 rejected (Case A < 0)",
+      "id": "T19",
+      "rejected": true
+    },
+    {
+      "description": "False claim ZVE always lower-bounds E0 rejected (Case B > 0)",
+      "id": "T20",
+      "rejected": true
+    },
+    {
+      "description": "Temple-Kato gapless breakdown at Chen 16x16 sigma_tot > 1 rejected",
+      "id": "T21",
+      "rejected": true
+    },
+    {
+      "description": "False restart bias >= 0 at R=100 rejected",
+      "id": "T22",
+      "rejected": true
+    },
+    {
+      "description": "Jensen lower bound E[min Z] >= -sqrt(2 ln R) holds for all R>1",
+      "id": "T23",
+      "rejected": true
+    },
+    {
+      "description": "3D Z^3 lower bounds strictly <= QMC <= upper bounds",
+      "id": "T24",
+      "rejected": true
+    },
+    {
+      "description": "2x2x2 two-face singlet strictly beats #4880 -3.500",
+      "id": "T25",
+      "rejected": true
+    },
+    {
+      "description": "C++17 vs Python 2x2x2 E0 mismatch > 1e-10 rejected",
+      "id": "T26",
+      "rejected": true
+    },
+    {
+      "description": "C++17 vs Python 2x4 Hubbard (4,3,t'=-0.2) E0 mismatch > 1e-10 rejected",
+      "id": "T27",
+      "rejected": true
+    },
+    {
+      "description": "C++17 T3 zero Temple/Weinstein violations & T1 GL64 rel err < 1e-13",
+      "id": "T28",
+      "rejected": true
+    },
+    {
+      "description": "C++17 Sherman-Morrison GLS chi2 matches Python SciPy to < 1e-8",
+      "id": "T29",
+      "rejected": true
+    },
+    {
+      "description": "16x16 fPEPS vs NN-GPEPS variational error strictly positive everywhere",
+      "id": "T30",
+      "rejected": true
+    },
+    {
+      "description": "SU vs DMRG optimization deficit strictly positive at all 16 (L,D) pairs",
+      "id": "T31",
+      "rejected": true
+    },
+    {
+      "description": "audit_literature.py has zero hardcoded verified/confirmed strings & >=4 dynamic flags",
+      "id": "T32",
+      "rejected": true
+    },
+    {
+      "description": "C++17 2x2x4 (16-site, dim=12870) Lanczos residual < 1e-10 and energy sane",
+      "id": "T33",
+      "rejected": true
+    },
+    {
+      "description": "Single-byte tamper on data/results_t1.json detected by SHA-256",
+      "id": "T34",
+      "rejected": true
+    },
+    {
+      "description": "Single-byte tamper on cpp/crosscheck.cpp detected by SHA-256",
+      "id": "T35",
+      "rejected": true
+    },
+    {
+      "description": "All real manifest.json SHA-256 entries match disk verbatim",
+      "id": "T36",
+      "rejected": true
+    }
+  ],
+  "total": 36
+}

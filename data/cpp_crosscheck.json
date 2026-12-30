@@ -1,0 +1,17 @@
+{
+  "compiler_flags": "-std=c++17 -O2 -Wall -Wextra -Werror",
+  "t1_gl64_d2_val": 1.66666666666667e-07,
+  "t1_gl64_d2_rel_err": 6.35274710440725e-16,
+  "t1_gl64_d3_val": 5.68545920525554e-09,
+  "t2_ising_3x3_Z": 4818678.7550087,
+  "t2_ising_4x3_Z": 686697.798678703,
+  "t3_mc_restart_R100_Emin": -2.50826685314057,
+  "t3_temple_violations": 0,
+  "t3_weinstein_violations": 0,
+  "t4_heisenberg_2x2x2": {"dim": 70, "bonds": 12, "E0": -4.82008937437479, "E0_per_site": -0.602511171796849, "residual": 2.55094729386861e-15},
+  "t4_heisenberg_2x2x4": {"dim": 12870, "bonds": 28, "E0": -10.2642896209787, "E0_per_site": -0.64151810131117, "residual": 1.23075831849912e-13},
+  "t4_hubbard_2x4_4up3dn_tp_m02": {"dim": 3920, "E0": -4.37157757058322, "residual": 1.69698418692232e-12},
+  "t4_hubbard_2x4_4up3dn_tp_00": {"dim": 3920, "E0": -4.40635623397097, "residual": 2.91752714433257e-13},
+  "t5_sherman_morrison_log1_C": 0.0538755737161683,
+  "t5_sherman_morrison_log1_chi2": 41927.1769341618
+}

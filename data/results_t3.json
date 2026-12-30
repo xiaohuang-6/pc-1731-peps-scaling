@@ -1,0 +1,242 @@
+{
+  "part_3a_temple_kato_weinstein": {
+    "chen_2610_30321_16x16_NNGPEPS": {
+      "L": 256,
+      "extrap_gap_to_m0p7622": 0.0020850000000000035,
+      "min_gap_Delta_required_for_temple": 3.630272717028295,
+      "sigma_total": 1.8151363585141476,
+      "temple_delta_if_Delta_eq_4": 0.004531994131997322,
+      "v_sigma2_over_N": 0.01287
+    },
+    "chen_2610_30321_16x4_NNfPEPS": {
+      "L": 64,
+      "extrap_gap_to_m0p76722": 0.0007650000000000157,
+      "min_gap_Delta_required_for_temple": 1.1919731540601073,
+      "sigma_total": 0.5959865770300536,
+      "v_sigma2_over_N": 0.00555
+    },
+    "gapless_breakdown_formula": "v_max = Delta^2 / (4 L) ~ L^{-(1 + 2z/d)}",
+    "gapless_table": [
+      {
+        "Delta": 1.0,
+        "L": 16,
+        "regime": "gapped (z/d=0)",
+        "v_max_temple": 0.015625
+      },
+      {
+        "Delta": 1.0,
+        "L": 64,
+        "regime": "gapped (z/d=0)",
+        "v_max_temple": 0.00390625
+      },
+      {
+        "Delta": 1.0,
+        "L": 256,
+        "regime": "gapped (z/d=0)",
+        "v_max_temple": 0.0009765625
+      },
+      {
+        "Delta": 1.0,
+        "L": 1024,
+        "regime": "gapped (z/d=0)",
+        "v_max_temple": 0.000244140625
+      },
+      {
+        "Delta": 0.25,
+        "L": 16,
+        "regime": "d=2 z=1 critical (1/2)",
+        "v_max_temple": 0.0009765625
+      },
+      {
+        "Delta": 0.125,
+        "L": 64,
+        "regime": "d=2 z=1 critical (1/2)",
+        "v_max_temple": 6.103515625e-05
+      },
+      {
+        "Delta": 0.0625,
+        "L": 256,
+        "regime": "d=2 z=1 critical (1/2)",
+        "v_max_temple": 3.814697265625e-06
+      },
+      {
+        "Delta": 0.03125,
+        "L": 1024,
+        "regime": "d=2 z=1 critical (1/2)",
+        "v_max_temple": 2.384185791015625e-07
+      },
+      {
+        "Delta": 0.0625,
+        "L": 16,
+        "regime": "Anderson tower / 2D-3D Neel (1)",
+        "v_max_temple": 6.103515625e-05
+      },
+      {
+        "Delta": 0.015625,
+        "L": 64,
+        "regime": "Anderson tower / 2D-3D Neel (1)",
+        "v_max_temple": 9.5367431640625e-07
+      },
+      {
+        "Delta": 0.00390625,
+        "L": 256,
+        "regime": "Anderson tower / 2D-3D Neel (1)",
+        "v_max_temple": 1.4901161193847656e-08
+      },
+      {
+        "Delta": 0.0009765625,
+        "L": 1024,
+        "regime": "Anderson tower / 2D-3D Neel (1)",
+        "v_max_temple": 2.3283064365386963e-10
+      }
+    ],
+    "temple_2level_equality_residual": "0",
+    "temple_exact_root": "(Delta - sqrt(Delta**2 - 4*L*v))/(2*L)",
+    "temple_rationalized": "2*v/(Delta + sqrt(Delta**2 - 4*L*v))",
+    "weinstein_2level_equality_residual": "0"
+  },
+  "part_3b_zero_variance_counterexamples": {
+    "case_a_overshoot_below_E0": {
+      "intercept": -0.2176795580110497,
+      "intercept_exact": "-197/905",
+      "slope": 3.5297728667894415,
+      "slope_exact": "5750/1629",
+      "state_a": {
+        "E": 0.1,
+        "p1": "1/10",
+        "p2": "0",
+        "sigma2": 0.09
+      },
+      "state_b": {
+        "E": 0.008,
+        "p1": "0",
+        "p2": "1/1000",
+        "sigma2": 0.063936
+      },
+      "true_E0": 0.0
+    },
+    "case_b_undershoot_above_E0": {
+      "intercept": 0.047568674287664224,
+      "intercept_exact": "1394/29305",
+      "slope": 0.05118580447022692,
+      "slope_exact": "300/5861",
+      "state_a": {
+        "E": 0.08,
+        "p1": "0",
+        "p2": "1/100",
+        "sigma2": 0.6336
+      },
+      "state_b": {
+        "E": 0.05,
+        "p1": "1/20",
+        "p2": "0",
+        "sigma2": 0.0475
+      },
+      "true_E0": 0.0
+    },
+    "exact_bias_criterion": "E_extrap - E0 = va*vb / (va - vb) * (Eb/vb - Ea/va)",
+    "exact_slope_identity": "Delta_E / sigma^2 = 1 / (E_eff - Delta_E), E_eff = E2_bar / E_bar in [E1, E2]",
+    "implication_for_2610_30321_figS11": "Zero-variance linear extrapolation (used in arXiv:2610.30321v3 Sec. VII.A to obtain -0.76722(6) on 16x4 and -0.7622(7) in Ref. [28]) is not a certified lower or upper bound whenever E_eff shifts along the training trajectory."
+  },
+  "part_3c_fidelity_energy_sandwich": {
+    "exact_infidelity_from_chord": "1 - F = eps^2 - eps^4 / 4 <= eps^2",
+    "openai_2026_asymptotic": "delta <= 6 J / N = 6 J / ell^2 (total error <= 6 J, O(1) independent of N!)",
+    "openai_2026_per_site_bound_exact": "J*(3*ell - 2)*(4*ell**2 - 1)/(2*ell**5)",
+    "openai_2026_per_site_bound_leading": "2*J*(3*ell - 2)/ell**3",
+    "openai_2026_table": [
+      {
+        "N_sites": 16,
+        "ell": 4,
+        "infidelity_ub": 0.0615234375,
+        "per_site_delta_ub_over_J": 0.3076171875,
+        "total_energy_err_ub_over_J": 4.921875
+      },
+      {
+        "N_sites": 64,
+        "ell": 8,
+        "infidelity_ub": 0.01556396484375,
+        "per_site_delta_ub_over_J": 0.085601806640625,
+        "total_energy_err_ub_over_J": 5.478515625
+      },
+      {
+        "N_sites": 256,
+        "ell": 16,
+        "infidelity_ub": 0.003902435302734375,
+        "per_site_delta_ub_over_J": 0.022439002990722656,
+        "total_energy_err_ub_over_J": 5.744384765625
+      },
+      {
+        "N_sites": 1024,
+        "ell": 32,
+        "infidelity_ub": 0.0009763240814208984,
+        "per_site_delta_ub_over_J": 0.005735903978347778,
+        "total_energy_err_ub_over_J": 5.873565673828125
+      },
+      {
+        "N_sites": 4096,
+        "ell": 64,
+        "infidelity_ub": 0.00024412572383880615,
+        "per_site_delta_ub_over_J": 0.0014494964852929115,
+        "total_energy_err_ub_over_J": 5.937137603759766
+      },
+      {
+        "N_sites": 10000,
+        "ell": 100,
+        "infidelity_ub": 9.99975e-05,
+        "per_site_delta_ub_over_J": 0.0005959851000000001,
+        "total_energy_err_ub_over_J": 5.9598510000000005
+      }
+    ],
+    "sandwich": "Delta * (1 - F) <= E - E0 <= (E_max - E0) * (1 - F)"
+  },
+  "part_3d_vmc_sampling_restart_bias": {
+    "chebyshev_samples_formula": "M >= v / (L * delta_stat^2 * eta)",
+    "chen_16x16_iid_se": 7.83383317800055e-05,
+    "chen_16x16_implied_tau_int_ratio": 0.019716813675213676,
+    "chen_16x16_printed_se": 1.1e-05,
+    "jensen_exact_lower_bound": "E[min_{1..R} Z_i] >= -sqrt(2 ln R)",
+    "restart_bias_table": [
+      {
+        "E_min_over_sigma_est": 0.0,
+        "R_restarts": 1,
+        "asymptotic_neg_sqrt_2lnR": 0.0
+      },
+      {
+        "E_min_over_sigma_est": -0.5641895835477563,
+        "R_restarts": 2,
+        "asymptotic_neg_sqrt_2lnR": -1.1774100225154747
+      },
+      {
+        "E_min_over_sigma_est": -1.1629644736405196,
+        "R_restarts": 5,
+        "asymptotic_neg_sqrt_2lnR": -1.7941225779941015
+      },
+      {
+        "E_min_over_sigma_est": -1.538752730835173,
+        "R_restarts": 10,
+        "asymptotic_neg_sqrt_2lnR": -2.145966026289347
+      },
+      {
+        "E_min_over_sigma_est": -1.8674750597983205,
+        "R_restarts": 20,
+        "asymptotic_neg_sqrt_2lnR": -2.4477468306808166
+      },
+      {
+        "E_min_over_sigma_est": -2.24907362938985,
+        "R_restarts": 50,
+        "asymptotic_neg_sqrt_2lnR": -2.797149622536537
+      },
+      {
+        "E_min_over_sigma_est": -2.507593636441684,
+        "R_restarts": 100,
+        "asymptotic_neg_sqrt_2lnR": -3.034854258770293
+      },
+      {
+        "E_min_over_sigma_est": -3.241435769133441,
+        "R_restarts": 1000,
+        "asymptotic_neg_sqrt_2lnR": -3.7169221888498383
+      }
+    ]
+  },
+  "theorem": "PC-1731 Theorem 3: Variance-to-energy bounds (Temple-Kato/Weinstein), zero-variance counterexamples, fidelity sandwich, and VMC sampling/restart bias"
+}
