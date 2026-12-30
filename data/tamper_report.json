@@ -1,5 +1,5 @@
 {
-  "passed": 39,
+  "passed": 40,
   "tests": [
     {
       "description": "Refuses python3 -O on prove_theorem_1.py (exit 2)",
@@ -52,12 +52,12 @@
       "rejected": true
     },
     {
-      "description": "Tampered d=2 Goldstone integral prefactor rejected",
+      "description": "Tampered d=2 Goldstone 2-cone integral prefactor rejected",
       "id": "T11",
       "rejected": true
     },
     {
-      "description": "Tampered d=3 Coleman-Weinberg log prefactor rejected",
+      "description": "Tampered d=3 Coleman-Weinberg 2-cone log prefactor rejected",
       "id": "T12",
       "rejected": true
     },
@@ -195,7 +195,12 @@
       "description": "Theorem 2a explicitly restricts edge-separator bound to oblivious contraction trees",
       "id": "T39",
       "rejected": true
+    },
+    {
+      "description": "Massive 2D/3D lattice LSW matches 2-cone continuum prefactors (rejects missing factor of 2)",
+      "id": "T40",
+      "rejected": true
     }
   ],
-  "total": 39
+  "total": 40
 }

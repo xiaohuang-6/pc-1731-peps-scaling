@@ -88,10 +88,10 @@ def main():
     scan = t1["part_1a_continuum_goldstone_integrals"]["d3_xi_scan_Lambda_pi"]
     xis = np.array([r["xi"] for r in scan])
     vals = np.array([r["xi4_times_delta_e"] for r in scan])
-    pref = t1["part_1a_continuum_goldstone_integrals"]["d3_energy_log_prefactor_sqrt3_over_32pi2"]
+    pref = t1["part_1a_continuum_goldstone_integrals"]["d3_energy_log_prefactor_sqrt3_over_16pi2"]
     asym_curve = pref * (np.log(2.0 * math.pi * xis) - 0.75)
     ax1.plot(xis, vals, "o-", color="#1f77b4", lw=2.0, label="Exact 3D integral: ξ⁴ δe_sing(ξ)")
-    ax1.plot(xis, asym_curve, "--", color="#d62728", lw=1.6, label=r"Asymptotic $\frac{\sqrt{3}}{32\pi^2}[\ln(2\pi\xi) - \frac{3}{4}]$")
+    ax1.plot(xis, asym_curve, "--", color="#d62728", lw=1.6, label=r"Asymptotic $\frac{\sqrt{3}}{16\pi^2}[\ln(2\pi\xi) - \frac{3}{4}]$")
     ax1.axhline(vals[0], color="#7f7f7f", linestyle=":", lw=1.2, label="Pure ξ⁻⁴ (constant, no log)")
     ax1.set_xscale("log")
     ax1.set_xlabel("Correlation length ξ  [lattice spacings]")

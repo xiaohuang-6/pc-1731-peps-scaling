@@ -54,7 +54,7 @@ if [ "$BUILD_MANIFEST" -eq 1 ]; then
     python3 -B scripts/build_manifest.py
 fi
 
-# 39 adversarial tamper + manifest SHA-256 tests
+# 40 adversarial tamper + manifest SHA-256 tests
 python3 -B scripts/test_tamper.py
 
 # Markdown math & leak hygiene check

@@ -128,18 +128,20 @@ def prove_continuum_integrals():
     exact_err_m3 = abs(q_m3 - exact_m3_fn(Lam_test, mu_test))
     assert exact_err_m3 < mp.mpf("1e-35")
 
-    # Full prefactors:
-    # d=2: (1/2) * c_2 / (2*pi) * (mu^3 / 6) = c_2 / (24*pi) * xi^{-3}, with c_2 = sqrt(2)
-    pref_e2 = flint.arb(2).sqrt() / (24 * flint.arb.pi())
-    # d=3: (1/2) * c_3 / (2*pi^2) * (mu^4 / 8) * [ln(2*Lambda*xi) - 1/4] = c_3 / (32*pi^2) * xi^{-4} * [...]
-    pref_e3 = flint.arb(3).sqrt() / (32 * flint.arb.pi() ** 2)
-    # d=2 magnetization shift: delta_m = -(1/2) * (1/(2*pi)) * (1/sqrt(2)) * mu -> wait check factor!
-    # m_LSW(h_s) = 1/2 - (1/2) int d^d k/(2pi)^d [A_k/omega_k - 1]
-    # At small k, A_k ~ d, omega_k ~ sqrt(d)*sqrt(k^2+mu^2), so A_k/omega_k ~ sqrt(d)/sqrt(k^2+mu^2)
-    # Hence m(mu) - m(0) = -(1/2) * sqrt(d) * S_d/(2pi)^d * int_0^Lambda k^{d-1} [1/sqrt(k^2+mu^2) - 1/k] dk
-    # Wait sign: 1/sqrt(k^2+mu^2) - 1/k < 0, so -(...) > 0: finite xi INCREASES m (suppresses quantum fluctuations)!
-    pref_m2 = flint.arb(2).sqrt() / (4 * flint.arb.pi())
-    pref_m3 = flint.arb(3).sqrt() / (8 * flint.arb.pi() ** 2)
+    # Full prefactors on the bipartite hypercubic lattice Z^d (full BZ = [-pi, pi]^d):
+    # BOTH inequivalent Goldstone cones k = (0,...,0) and k = (pi,...,pi) contribute identically
+    # (since gamma_{pi-k} = -gamma_k => gamma_k^2 is identical), multiplying the 1/2 from
+    # (1/2) int_{BZ} by 2 cones => net factor 2 * (1/2) = 1!
+    # d=2: 2 * (1/2) * c_2 / (2*pi) * (mu^3 / 6) = c_2 / (12*pi) * xi^{-3}, with c_2 = sqrt(2)
+    pref_e2 = flint.arb(2).sqrt() / (12 * flint.arb.pi())
+    # d=3: 2 * (1/2) * c_3 / (2*pi^2) * (mu^4 / 8) * [ln(2*Lambda*xi) - 3/4] = c_3 / (16*pi^2) * xi^{-4} * [...]
+    pref_e3 = flint.arb(3).sqrt() / (16 * flint.arb.pi() ** 2)
+    # Magnetization shift (summed over both cones k=0 and k=(pi,...,pi), 2 * (1/2) = 1):
+    # m_LSW(h_s) = 1/2 - (1/2) int_{BZ} d^d k/(2pi)^d [A_k/omega_k - 1]
+    # At each cone, A_k/omega_k ~ sqrt(d)/sqrt(k^2+mu^2), so
+    # m(mu) - m(0) = 2 * (1/2) * sqrt(d) * S_d/(2pi)^d * int_0^Lambda k^{d-1} [1/k - 1/sqrt(k^2+mu^2)] dk > 0.
+    pref_m2 = flint.arb(2).sqrt() / (2 * flint.arb.pi())
+    pref_m3 = flint.arb(3).sqrt() / (4 * flint.arb.pi() ** 2)
 
     # Check exact subleading O(mu^6 / Lambda^2) term of d=3 integral: +1/16
     e3_sub_coeff = sp.simplify(e3_as.coeff(t, 2))
@@ -160,8 +162,9 @@ def prove_continuum_integrals():
         Lam_v = mp.mpf(math.pi)  # Brillouin zone scale ~ pi
         pts = [0, 5 * mu_v, Lam_v] if 5 * mu_v < Lam_v else [0, Lam_v]
         q_v = mp.quad(lambda x: x * x * f_e_stable(x, mu_v), pts)
-        delta_e_v = (mp.sqrt(3) / (4 * mp.pi**2)) * q_v
-        delta_m_v = (mp.sqrt(3) / (4 * mp.pi**2)) * mp.quad(lambda x: x * x * f_m_stable(x, mu_v), pts)
+        # 2 cones (k=0 and k=(pi,pi,pi)) * (1/2) * sqrt(3) * S_3/(2pi)^3 = sqrt(3)/(2*pi^2)
+        delta_e_v = (mp.sqrt(3) / (2 * mp.pi**2)) * q_v
+        delta_m_v = (mp.sqrt(3) / (2 * mp.pi**2)) * mp.quad(lambda x: x * x * f_m_stable(x, mu_v), pts)
         xi_ratios.append({
             "xi": xi_val,
             "delta_e_sing": float(delta_e_v),
@@ -171,22 +174,26 @@ def prove_continuum_integrals():
         })
 
     return {
+        "goldstone_cone_multiplicity": 2,
+        "goldstone_cones": ["k = (0,...,0)", "k = (pi,...,pi)"],
         "pointwise_mu2_cancellation": str(coeff_mu2),
         "pointwise_positivity_numerator_diff": str(num_sq_diff),
         "d2_energy_integral_exact": "mu^3 / 6",
-        "d2_energy_prefactor_c_sqrt2_over_24pi": float(pref_e2),
+        "d2_energy_prefactor_sqrt2_over_12pi": float(pref_e2),
         "d2_energy_prefactor_arb": arb_to_str(pref_e2),
-        "d2_mag_prefactor_sqrt2_over_4pi": float(pref_m2),
+        "d2_mag_prefactor_sqrt2_over_2pi": float(pref_m2),
+        "d2_mag_prefactor_arb": arb_to_str(pref_m2),
         "d2_energy_quad_err": float(err_e2),
         "d3_energy_asymptotic": "(mu^4 / 8) * (ln(2*Lambda/mu) - 3/4) + " + f"({e3_sub_coeff}) * mu^6/Lambda^2",
-        "d3_energy_log_prefactor_sqrt3_over_32pi2": float(pref_e3),
+        "d3_energy_log_prefactor_sqrt3_over_16pi2": float(pref_e3),
         "d3_energy_log_prefactor_arb": arb_to_str(pref_e3),
         "d3_energy_exact_const": str(e3_const),
         "d3_energy_subleading_mu6_coeff": str(e3_sub_coeff),
         "d3_energy_quad_err": float(exact_err_e3),
         "d3_energy_asym_err_mu0p01_Lam1": float(asym_err_e3),
         "d3_mag_asymptotic": "(mu^2 / 2) * (ln(2*Lambda/mu) - 1/2) + " + f"({m3_sub_coeff}) * mu^4/Lambda^2",
-        "d3_mag_log_prefactor_sqrt3_over_8pi2": float(pref_m3),
+        "d3_mag_log_prefactor_sqrt3_over_4pi2": float(pref_m3),
+        "d3_mag_log_prefactor_arb": arb_to_str(pref_m3),
         "d3_mag_quad_err": float(exact_err_m3),
         "d3_legendre_transform_identity_residual": "0",
         "d3_xi_scan_Lambda_pi": xi_ratios,
@@ -384,20 +391,67 @@ def compute_exact_lattice_lsw():
     assert d2_e_diff < 1e-4, f"d=2 series vs elliptic e diff too large: {d2_e_diff}"
     assert d2_m_diff < 2e-3, f"d=2 series vs elliptic m diff too large: {d2_m_diff}"
 
+    # Direct 2D massive lattice LSW (exact elliptic integrals) vs 2-cone continuum prefactors!
+    d2_e0_ex = mp.mpf("-0.5") - (1 - (2 / mp.pi) ** 2 * mp.quad(lambda v: mp.ellipe(mp.cos(v) ** 2), [0, mp.pi / 2]))
+    d2_Iinv_ex = (2 / mp.pi) * (
+        mp.quad(lambda u: mp.exp(-u) / mp.agm(1, mp.sin(mp.exp(-u))), [mp.log(10), 100, mp.inf])
+        + mp.quad(lambda v: 1 / mp.agm(1, mp.sin(v)), [mp.mpf("0.1"), mp.pi / 2])
+    )
+    d2_m0_ex = mp.mpf("0.5") - (d2_Iinv_ex - 1) / 2
+    p_e2_cont = mp.sqrt(2) / (12 * mp.pi)
+    p_m2_cont = mp.sqrt(2) / (2 * mp.pi)
+    d2_massive_scan = []
+    for hs_str in ["1e-2", "1e-3", "1e-4", "1e-5"]:
+        hs = mp.mpf(hs_str)
+        A2 = mp.mpf(2) + hs
+        c2 = (mp.mpf(2) / A2) ** 2
+        Is2 = (2 / mp.pi) ** 2 * mp.quad(lambda v: mp.ellipe(c2 * mp.cos(v) ** 2), [0, mp.pi / 2])
+        Ii2 = (2 / mp.pi) ** 2 * mp.quad(lambda v: mp.ellipk(c2 * mp.cos(v) ** 2), [0, mp.pi / 2])
+        ei2 = -mp.mpf("0.5") + mp.mpf("0.5") * (A2 * Is2 - hs * Ii2 - 2)
+        mi2 = mp.mpf("0.5") - mp.mpf("0.5") * (Ii2 - 1)
+        mu2 = mp.sqrt(2 * hs + hs * hs / 2)
+        de2 = ei2 - d2_e0_ex
+        dm2 = mi2 - d2_m0_ex
+        d2_massive_scan.append({
+            "h_s": float(hs),
+            "mu": float(mu2),
+            "xi": float(1 / mu2),
+            "delta_e_over_mu3": float(de2 / mu2**3),
+            "rel_err_vs_sqrt2_over_12pi": float(abs(de2 / mu2**3 - p_e2_cont) / p_e2_cont),
+            "delta_m_over_mu": float(dm2 / mu2),
+            "rel_err_vs_sqrt2_over_2pi": float(abs(dm2 / mu2 - p_m2_cont) / p_m2_cont),
+        })
+    assert d2_massive_scan[-1]["rel_err_vs_sqrt2_over_12pi"] < 0.01
+    assert d2_massive_scan[-1]["rel_err_vs_sqrt2_over_2pi"] < 0.01
+
     # Check d=3 massive LSW at several h_s -> xi matching Lukin-Sotnikov range xi in [0.5, 2.5]!
     # Note: in Lukin & Sotnikov (2405.01489) Fig. 11, 1/xi^4 spans 0.2 to 2.0 (xi in 0.84 to 1.50)!
+    p_e3_cont = float(mp.sqrt(3) / (16 * mp.pi**2))
+    p_m3_cont = float(mp.sqrt(3) / (4 * mp.pi**2))
     massive_scan = []
     for h_s_str in ["1.0", "0.5", "0.3", "0.2", "0.1", "0.05", "0.02"]:
         ms = d3_lsw_massive(mp.mpf(h_s_str), n_terms=220)
         ms["delta_e_vs_lsw0"] = ms["e_int_lsw"] - res_d3_ser["e0_lsw"]
+        ms["delta_m_vs_lsw0"] = ms["m_lsw"] - res_d3_ser["m0_lsw"]
         ms["delta_m2_vs_lsw0"] = ms["m_sq_lsw"] - res_d3_ser["m0_sq_lsw"]
+        mu_s = 1.0 / ms["xi"]
+        e_norm = ms["delta_e_vs_lsw0"] / (p_e3_cont * mu_s**4)
+        m_norm = ms["delta_m_vs_lsw0"] / (p_m3_cont * mu_s**2)
+        ms["Lambda_eff_from_energy_2cone"] = math.exp(e_norm + 0.75) / (2.0 * ms["xi"])
+        ms["Lambda_eff_from_mag_2cone"] = math.exp(m_norm + 0.50) / (2.0 * ms["xi"])
+        ms["e_norm_minus_m_norm"] = e_norm - m_norm
         massive_scan.append(ms)
+    # At h_s = 0.02 (xi = 4.992), both channels extract the same UV cutoff Lambda_eff ~ 1.69
+    # and e_norm - m_norm approaches (-3/4) - (-1/2) = -0.25!
+    assert abs(massive_scan[-1]["Lambda_eff_from_energy_2cone"] - massive_scan[-1]["Lambda_eff_from_mag_2cone"]) < 0.02
+    assert abs(massive_scan[-1]["e_norm_minus_m_norm"] - (-0.25)) < 0.02
 
     return {
         "d2_series": res_d2_ser,
         "d2_elliptic_exact": res_d2_ell,
         "d2_series_vs_elliptic_e_diff": d2_e_diff,
         "d2_series_vs_elliptic_m_diff": d2_m_diff,
+        "d2_massive_lsw_scan": d2_massive_scan,
         "d3_series_N240": res_d3_ser,
         "d3_series_N120": res_d3_120,
         "d3_series_stability_e": abs(res_d3_ser["e0_lsw"] - res_d3_120["e0_lsw"]),

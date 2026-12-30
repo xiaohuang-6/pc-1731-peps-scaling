@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""36 adversarial math, code, static-AST, optimization-flag, and SHA-256 tamper tests
+"""40 adversarial math, code, static-AST, optimization-flag, and SHA-256 tamper tests
 for PC-1731. Every test must detect and reject its injected fault!
 """
 import ast
@@ -63,12 +63,14 @@ def main():
     p1a = t1["part_1a_continuum_goldstone_integrals"]
     tests.append(run_test("T10", "Tampered nonzero O(mu^2) term rejected",
                           lambda: p1a["pointwise_mu2_cancellation"] == "0" and not (float("0.01") == 0.0)))
-    tests.append(run_test("T11", "Tampered d=2 Goldstone integral prefactor rejected",
-                          lambda: abs(p1a["d2_energy_prefactor_c_sqrt2_over_24pi"] - math.sqrt(2) / (24 * math.pi)) < 1e-14
-                          and abs((p1a["d2_energy_prefactor_c_sqrt2_over_24pi"] * 1.01) - math.sqrt(2) / (24 * math.pi)) > 1e-4))
-    tests.append(run_test("T12", "Tampered d=3 Coleman-Weinberg log prefactor rejected",
-                          lambda: abs(p1a["d3_energy_log_prefactor_sqrt3_over_32pi2"] - math.sqrt(3) / (32 * math.pi**2)) < 1e-14
-                          and abs(p1a["d3_energy_log_prefactor_sqrt3_over_32pi2"] * 2 - math.sqrt(3) / (32 * math.pi**2)) > 1e-3))
+    tests.append(run_test("T11", "Tampered d=2 Goldstone 2-cone integral prefactor rejected",
+                          lambda: abs(p1a["d2_energy_prefactor_sqrt2_over_12pi"] - math.sqrt(2) / (12 * math.pi)) < 1e-14
+                          and abs(p1a["d2_mag_prefactor_sqrt2_over_2pi"] - math.sqrt(2) / (2 * math.pi)) < 1e-14
+                          and abs((p1a["d2_energy_prefactor_sqrt2_over_12pi"] * 0.5) - math.sqrt(2) / (12 * math.pi)) > 1e-2))
+    tests.append(run_test("T12", "Tampered d=3 Coleman-Weinberg 2-cone log prefactor rejected",
+                          lambda: abs(p1a["d3_energy_log_prefactor_sqrt3_over_16pi2"] - math.sqrt(3) / (16 * math.pi**2)) < 1e-14
+                          and abs(p1a["d3_mag_log_prefactor_sqrt3_over_4pi2"] - math.sqrt(3) / (4 * math.pi**2)) < 1e-14
+                          and abs(p1a["d3_energy_log_prefactor_sqrt3_over_16pi2"] * 0.5 - math.sqrt(3) / (16 * math.pi**2)) > 1e-3))
     tests.append(run_test("T13", "Pure xi^-4 (dropping ln xi) fails 3D xi-scan monotonicity",
                           lambda: p1a["d3_xi_scan_Lambda_pi"][-1]["xi4_times_delta_e"] > 1.5 * p1a["d3_xi_scan_Lambda_pi"][0]["xi4_times_delta_e"]))
     tests.append(run_test("T14", "Tampered SU(2) tower constant 1 - 3 ln 2 rejected",
@@ -190,7 +192,17 @@ def main():
                           and "exact_contraction_exponent" not in p2a
                           and "Kasteleyn-Fisher" in p2a["oblivious_contraction_tree_bound"]["non_universality_note"]))
 
-    assert len(tests) == 39
+    # 40: Revision-2 regression test (Schuture #issuecomment-8222311959)
+    d2_ms_last = t1["part_1b_exact_lattice_lsw"]["d2_massive_lsw_scan"][-1]
+    d3_ms_last = t1["part_1b_exact_lattice_lsw"]["d3_massive_lsw_scan"][-1]
+    tests.append(run_test("T40", "Massive 2D/3D lattice LSW matches 2-cone continuum prefactors (rejects missing factor of 2)",
+                          lambda: p1a["goldstone_cone_multiplicity"] == 2
+                          and d2_ms_last["rel_err_vs_sqrt2_over_12pi"] < 0.01
+                          and d2_ms_last["rel_err_vs_sqrt2_over_2pi"] < 0.01
+                          and abs(d3_ms_last["Lambda_eff_from_energy_2cone"] - d3_ms_last["Lambda_eff_from_mag_2cone"]) < 0.02
+                          and abs(d3_ms_last["e_norm_minus_m_norm"] - (-0.25)) < 0.02))
+
+    assert len(tests) == 40
     out = {"passed": len(tests), "total": len(tests), "tests": tests}
     out_path = os.path.join(BASE, "data", "tamper_report.json")
     with open(out_path, "w") as f:
